@@ -1,0 +1,10 @@
+# Pinned versions, verified on Python 3.12 with the build venv.
+# duckdb = SQL engine over Parquet; pyarrow = Parquet IO/ingest.
+# pyarrow 17 pairs with numpy 1.26 (pyarrow 26 needs numpy 2).
+duckdb==2.0.1
+pyarrow==17.0.0
+numpy==1.26.4
+pandas==2.2.3
+openpyxl==3.1.2
+matplotlib==3.6.3
+reportlab==5.0.1

@@ -1,0 +1,16 @@
+defect,planted_rows,detail
+exact_duplicate,60,identical copy of an existing line in same file
+conflicting_duplicate,25,"same order_line_id, qty+3, next month file"
+null_customer_id,30,customer_id blank
+null_product_id,20,product_id blank
+bad_order_date,35,impossible / unparseable / blank order_date
+qty_type_drift,40,qty stored as text like '12 pcs' (recoverable)
+price_type_drift,40,"unit_price_pkr stored as 'Rs 1,250' (recoverable)"
+negative_qty,15,qty below zero
+nonpositive_price,10,unit_price_pkr zero
+orphan_customer_id,25,customer_id not in customers dimension
+orphan_product_id,25,product_id not in products dimension
+discount_out_of_range,12,discount_pct = 150
+late_arriving,80,clean May-dated lines inside the June file
+api_new_lines,150,new June lines arriving only via JSON API drop
+api_redrop_duplicate,50,June CSV lines re-dropped via JSON API

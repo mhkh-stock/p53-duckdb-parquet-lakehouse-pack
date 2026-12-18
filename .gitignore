@@ -1,0 +1,7 @@
+# Generated locally, rebuildable from scripts -- not stored in the repo
+data/processed/*.duckdb
+data/processed/*.db
+*.duckdb
+*.db
+__pycache__/
+*.pyc

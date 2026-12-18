@@ -1,0 +1,121 @@
+product_id,product_name,category,list_price_pkr,unit_cost_pkr
+P0001,Cookware Item 01,Cookware,3200,1882
+P0002,Cookware Item 02,Cookware,1950,1465
+P0003,Cookware Item 03,Cookware,4850,3404
+P0004,Cookware Item 04,Cookware,4950,3204
+P0005,Cookware Item 05,Cookware,4850,3056
+P0006,Cookware Item 06,Cookware,1100,757
+P0007,Cookware Item 07,Cookware,5650,4386
+P0008,Cookware Item 08,Cookware,3600,2796
+P0009,Cookware Item 09,Cookware,1050,741
+P0010,Cookware Item 10,Cookware,2100,1449
+P0011,Cookware Item 11,Cookware,5900,3725
+P0012,Cookware Item 12,Cookware,4200,2530
+P0013,Cookware Item 13,Cookware,3650,2134
+P0014,Cookware Item 14,Cookware,5100,3323
+P0015,Cookware Item 15,Cookware,4700,3227
+P0016,Cookware Item 16,Cookware,2100,1243
+P0017,Cookware Item 17,Cookware,4350,3149
+P0018,Cookware Item 18,Cookware,3050,2101
+P0019,Cookware Item 19,Cookware,1400,792
+P0020,Cookware Item 20,Cookware,1250,881
+P0021,Cookware Item 21,Cookware,950,648
+P0022,Cookware Item 22,Cookware,2800,2104
+P0023,Cookware Item 23,Cookware,2550,1696
+P0024,Cookware Item 24,Cookware,3200,1765
+P0025,Small Item 01,Small Appliances,3800,2951
+P0026,Small Item 02,Small Appliances,16400,12416
+P0027,Small Item 03,Small Appliances,13750,8375
+P0028,Small Item 04,Small Appliances,5750,3656
+P0029,Small Item 05,Small Appliances,13700,7561
+P0030,Small Item 06,Small Appliances,8350,5317
+P0031,Small Item 07,Small Appliances,12450,9364
+P0032,Small Item 08,Small Appliances,14000,8061
+P0033,Small Item 09,Small Appliances,4350,2658
+P0034,Small Item 10,Small Appliances,13800,10068
+P0035,Small Item 11,Small Appliances,17600,10291
+P0036,Small Item 12,Small Appliances,16650,10490
+P0037,Small Item 13,Small Appliances,4650,3116
+P0038,Small Item 14,Small Appliances,9800,5912
+P0039,Small Item 15,Small Appliances,13750,7974
+P0040,Small Item 16,Small Appliances,5950,4110
+P0041,Small Item 17,Small Appliances,9850,6322
+P0042,Small Item 18,Small Appliances,5950,3406
+P0043,Small Item 19,Small Appliances,9300,6209
+P0044,Small Item 20,Small Appliances,10250,7211
+P0045,Small Item 21,Small Appliances,7050,3880
+P0046,Small Item 22,Small Appliances,16750,10039
+P0047,Small Item 23,Small Appliances,13000,7778
+P0048,Small Item 24,Small Appliances,2550,1890
+P0049,Dinnerware Item 01,Dinnerware,950,546
+P0050,Dinnerware Item 02,Dinnerware,5300,3722
+P0051,Dinnerware Item 03,Dinnerware,2450,1434
+P0052,Dinnerware Item 04,Dinnerware,2200,1374
+P0053,Dinnerware Item 05,Dinnerware,4300,3059
+P0054,Dinnerware Item 06,Dinnerware,3000,2041
+P0055,Dinnerware Item 07,Dinnerware,3150,2372
+P0056,Dinnerware Item 08,Dinnerware,5350,3200
+P0057,Dinnerware Item 09,Dinnerware,5150,2898
+P0058,Dinnerware Item 10,Dinnerware,4350,2797
+P0059,Dinnerware Item 11,Dinnerware,3200,2430
+P0060,Dinnerware Item 12,Dinnerware,3300,2095
+P0061,Dinnerware Item 13,Dinnerware,1600,1208
+P0062,Dinnerware Item 14,Dinnerware,4800,3664
+P0063,Dinnerware Item 15,Dinnerware,4800,2801
+P0064,Dinnerware Item 16,Dinnerware,3450,2361
+P0065,Dinnerware Item 17,Dinnerware,4050,2255
+P0066,Dinnerware Item 18,Dinnerware,4000,2515
+P0067,Dinnerware Item 19,Dinnerware,900,587
+P0068,Dinnerware Item 20,Dinnerware,1050,663
+P0069,Dinnerware Item 21,Dinnerware,2150,1219
+P0070,Dinnerware Item 22,Dinnerware,2450,1501
+P0071,Dinnerware Item 23,Dinnerware,4800,3495
+P0072,Dinnerware Item 24,Dinnerware,4150,2416
+P0073,Storage Item 01,Storage & Organisation,1400,1022
+P0074,Storage Item 02,Storage & Organisation,2300,1350
+P0075,Storage Item 03,Storage & Organisation,2750,1571
+P0076,Storage Item 04,Storage & Organisation,950,728
+P0077,Storage Item 05,Storage & Organisation,1700,969
+P0078,Storage Item 06,Storage & Organisation,350,273
+P0079,Storage Item 07,Storage & Organisation,1000,650
+P0080,Storage Item 08,Storage & Organisation,1800,1175
+P0081,Storage Item 09,Storage & Organisation,1850,1167
+P0082,Storage Item 10,Storage & Organisation,1350,813
+P0083,Storage Item 11,Storage & Organisation,1650,934
+P0084,Storage Item 12,Storage & Organisation,1300,810
+P0085,Storage Item 13,Storage & Organisation,3050,1974
+P0086,Storage Item 14,Storage & Organisation,1500,952
+P0087,Storage Item 15,Storage & Organisation,1100,804
+P0088,Storage Item 16,Storage & Organisation,350,269
+P0089,Storage Item 17,Storage & Organisation,2600,1859
+P0090,Storage Item 18,Storage & Organisation,1600,1074
+P0091,Storage Item 19,Storage & Organisation,3050,2082
+P0092,Storage Item 20,Storage & Organisation,2600,1534
+P0093,Storage Item 21,Storage & Organisation,1450,895
+P0094,Storage Item 22,Storage & Organisation,1800,1305
+P0095,Storage Item 23,Storage & Organisation,1800,1163
+P0096,Storage Item 24,Storage & Organisation,1600,1132
+P0097,Cleaning Item 01,Cleaning,400,289
+P0098,Cleaning Item 02,Cleaning,1900,1220
+P0099,Cleaning Item 03,Cleaning,1150,731
+P0100,Cleaning Item 04,Cleaning,2350,1327
+P0101,Cleaning Item 05,Cleaning,1900,1241
+P0102,Cleaning Item 06,Cleaning,800,595
+P0103,Cleaning Item 07,Cleaning,900,557
+P0104,Cleaning Item 08,Cleaning,700,452
+P0105,Cleaning Item 09,Cleaning,1050,739
+P0106,Cleaning Item 10,Cleaning,1950,1461
+P0107,Cleaning Item 11,Cleaning,250,149
+P0108,Cleaning Item 12,Cleaning,600,406
+P0109,Cleaning Item 13,Cleaning,1650,1025
+P0110,Cleaning Item 14,Cleaning,1900,1311
+P0111,Cleaning Item 15,Cleaning,2000,1500
+P0112,Cleaning Item 16,Cleaning,1450,1068
+P0113,Cleaning Item 17,Cleaning,800,477
+P0114,Cleaning Item 18,Cleaning,250,149
+P0115,Cleaning Item 19,Cleaning,1250,800
+P0116,Cleaning Item 20,Cleaning,750,502
+P0117,Cleaning Item 21,Cleaning,2150,1358
+P0118,Cleaning Item 22,Cleaning,200,152
+P0119,Cleaning Item 23,Cleaning,1100,618
+P0120,Cleaning Item 24,Cleaning,2300,1734
