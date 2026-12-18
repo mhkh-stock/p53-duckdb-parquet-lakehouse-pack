@@ -61,17 +61,26 @@ def build_workbook():
                 "Headlines below are live Excel formulas over the mart sheets.")
     ws["A2"].alignment = Alignment(wrap_text=True)
     n = len(monthly) + 1  # last data row on Monthly
+    first_month = str(monthly["order_month"].iloc[0])
+    last_month = str(monthly["order_month"].iloc[-1])
+    # count quarantined rows by the reason column, not order_line_id:
+    # a blank-line-id quarantine row must still be counted
+    qcol = get_column_letter(list(quar.columns).index(
+        "quarantine_reason") + 1)
     rows = [
-        ("Total revenue Jan-Jun 2026 (PKR)", f"=SUM(Monthly!F2:F{n})", MONEY),
+        (f"Total revenue {first_month} to {last_month} (PKR)",
+         f"=SUM(Monthly!F2:F{n})", MONEY),
         ("Total margin (PKR)", f"=SUM(Monthly!G2:G{n})", MONEY),
-        ("Margin % of revenue", "=B5/B4", '0.0%'),
+        ("Margin % of revenue", "=IF(B4=0,0,B5/B4)", '0.0%'),
         ("Total orders", f"=SUM(Monthly!B2:B{n})", MONEY),
         ("Order lines (silver, cleaned)", f"=SUM(Monthly!C2:C{n})", MONEY),
-        ("Avg order value (PKR)", "=B4/B7", MONEY),
-        ("June revenue (PKR)", f"=Monthly!F{n}", MONEY),
-        ("June vs Jan revenue growth", f"=Monthly!F{n}/Monthly!F2-1", '0.0%'),
+        ("Avg order value (PKR)", "=IF(B7=0,0,B4/B7)", MONEY),
+        (f"{last_month} revenue (PKR)", f"=Monthly!F{n}", MONEY),
+        (f"{last_month} vs {first_month} revenue growth",
+         f"=IF(Monthly!F2=0,0,Monthly!F{n}/Monthly!F2-1)", '0.0%'),
         ("Customers in RFM mart", f"=COUNTA(RFM!A2:A{len(rfm)+1})", MONEY),
-        ("Quarantined raw rows", f"=COUNTA(Quarantine!A2:A{len(quar)+1})", MONEY),
+        ("Quarantined raw rows",
+         f"=COUNTA(Quarantine!{qcol}2:{qcol}{len(quar)+1})", MONEY),
     ]
     r = 4
     for label, formula, fmt in rows:
@@ -100,7 +109,9 @@ def build_workbook():
     _sheet(wb, "CategoryMonth", cat, money_cols=("revenue_pkr", "margin_pkr"))
     _sheet(wb, "RegionMonth", region, money_cols=("revenue_pkr", "margin_pkr"))
     _sheet(wb, "ChannelMonth", channel, money_cols=("revenue_pkr",))
-    _sheet(wb, "RFM", rfm.head(100), money_cols=("revenue_pkr",))
+    # full RFM mart, not a top-100 cut: the dashboard count
+    # formula and the client call list both need every row
+    _sheet(wb, "RFM", rfm, money_cols=("revenue_pkr",))
     _sheet(wb, "Cohort", cohort)
     _sheet(wb, "Quarantine", quar)
 
@@ -113,9 +124,9 @@ def build_workbook():
         ["One-month DuckDB Parquet (median ms)", bench["one_month_duckdb_parquet_ms"]],
         ["One-month pandas CSV (median ms)", bench["one_month_pandas_csv_ms"]],
         ["Raw files (bytes)", bench["raw_order_files_bytes"]],
-        ["Bronze Parquet (bytes)", bench["bronze_parquet_bytes"]],
+        ["Bronze Parquet (bytes)", bench["bronze_orders_parquet_bytes"]],
         ["Silver flat CSV (bytes)", bench["silver_flat_csv_bytes"]],
-        ["Silver Parquet (bytes)", bench["silver_parquet_bytes"]],
+        ["Silver Parquet (bytes)", bench["silver_orders_parquet_bytes"]],
     ], columns=["measure", "value"])
     _sheet(wb, "Benchmark", bdf, widths={"measure": 44, "value": 18})
 

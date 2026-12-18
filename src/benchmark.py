@@ -18,7 +18,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-from pipeline import LAKE, RAW, ROOT, dir_bytes
+from pipeline import LAKE, MONTHS, RAW, ROOT, _q, dir_bytes
 
 REPS = 15
 
@@ -37,31 +37,34 @@ def _median_ms(fn):
 def run_benchmark():
     silver_glob = f"{LAKE}/silver/orders/**/*.parquet"
     products_pq = f"{LAKE}/silver/products.parquet"
+    latest_month = sorted(
+        p.parent.name.split("=", 1)[1]
+        for p in (LAKE / "silver" / "orders").rglob("*.parquet"))[-1]
     con = duckdb.connect()
 
     def duckdb_agg():
         return con.execute(
             "SELECT s.order_month, p.category, SUM(s.line_revenue_pkr)"
-            f" FROM read_parquet('{silver_glob}', hive_partitioning=true) s"
-            f" JOIN read_parquet('{products_pq}') p USING (product_id)"
+            f" FROM read_parquet({_q(silver_glob)}, hive_partitioning=true) s"
+            f" JOIN read_parquet({_q(products_pq)}) p USING (product_id)"
             " GROUP BY 1, 2 ORDER BY 1, 2").fetchall()
 
     def duckdb_one_month():
         return con.execute(
             "SELECT SUM(line_revenue_pkr) FROM"
-            f" read_parquet('{silver_glob}', hive_partitioning=true)"
-            " WHERE order_month = '2026-06'").fetchall()
+            f" read_parquet({_q(silver_glob)}, hive_partitioning=true)"
+            f" WHERE order_month = '{latest_month}'").fetchall()
 
     with tempfile.TemporaryDirectory() as td:
         td = Path(td)
         silver_csv = td / "silver_orders.csv"
         con.execute(
             "COPY (SELECT * FROM read_parquet("
-            f"'{silver_glob}', hive_partitioning=true))"
-            f" TO '{silver_csv}' (HEADER, DELIMITER ',')")
+            f"{_q(silver_glob)}, hive_partitioning=true))"
+            f" TO {_q(silver_csv)} (HEADER, DELIMITER ',')")
         products_csv = td / "products.csv"
-        con.execute(f"COPY (SELECT * FROM read_parquet('{products_pq}'))"
-                    f" TO '{products_csv}' (HEADER, DELIMITER ',')")
+        con.execute(f"COPY (SELECT * FROM read_parquet({_q(products_pq)}))"
+                    f" TO {_q(products_csv)} (HEADER, DELIMITER ',')")
         silver_csv_bytes = silver_csv.stat().st_size
 
         def pandas_agg():
@@ -105,10 +108,13 @@ def run_benchmark():
             "one_month_duckdb_parquet_ms": _median_ms(duckdb_one_month),
             "one_month_pandas_csv_ms": _median_ms(pandas_one_month),
             "raw_order_files_bytes": sum(
-                p.stat().st_size for p in RAW.iterdir()
-                if p.name != "planted_defects_SAMPLE.csv"),
-            "bronze_parquet_bytes": dir_bytes(LAKE / "bronze", "*.parquet"),
-            "silver_parquet_bytes": dir_bytes(LAKE / "silver", "*.parquet"),
+                (RAW / f"orders_{m}_SAMPLE.csv").stat().st_size
+                for m in MONTHS)
+                + (RAW / "api_orders_2026-06_SAMPLE.json").stat().st_size,
+            "bronze_orders_parquet_bytes": dir_bytes(
+                LAKE / "bronze" / "orders", "*.parquet"),
+            "silver_orders_parquet_bytes": dir_bytes(
+                LAKE / "silver" / "orders", "*.parquet"),
             "silver_flat_csv_bytes": silver_csv_bytes,
         }
         # correctness: all three engines agree on the grand total
@@ -119,9 +125,11 @@ def run_benchmark():
         sq.close()
     con.close()
     result["raw_to_bronze_ratio"] = round(
-        result["raw_order_files_bytes"] / result["bronze_parquet_bytes"], 2)
+        result["raw_order_files_bytes"]
+        / result["bronze_orders_parquet_bytes"], 2)
     result["silver_csv_to_parquet_ratio"] = round(
-        result["silver_flat_csv_bytes"] / result["silver_parquet_bytes"], 2)
+        result["silver_flat_csv_bytes"]
+        / result["silver_orders_parquet_bytes"], 2)
     return result
 
 

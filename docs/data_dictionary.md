@@ -21,16 +21,16 @@
 
 | Column | Type | Meaning |
 |---|---|---|
-| order_line_id, order_id | text | Keys, deduplicated |
-| order_date | date | Validated real date |
+| order_line_id, order_id | text | Keys, trimmed, deduplicated; blank is quarantined |
+| order_date | date | Validated real date (Asia/Karachi date for offset timestamps) |
 | order_month | partition | `YYYY-MM` of order_date |
-| customer_id, product_id | text | Validated FKs |
-| channel | text | wholesale / retail / online |
-| qty | integer | > 0 |
-| unit_price_pkr | integer | > 0 |
-| discount_pct | integer | 0–100; 0 when unknown |
-| discount_known | boolean | false for Jan–Mar (column did not exist) |
-| line_revenue_pkr | decimal(14,2) | qty × price × (100 − discount) / 100 |
+| customer_id, product_id | text | Trimmed, validated FKs |
+| channel | text | Trimmed, lower-cased (wholesale / retail / online in the SAMPLE) |
+| qty | bigint | Whole units > 0; fractional qty is quarantined |
+| unit_price_pkr | decimal(18,2) | Exact rupees > 0, never rounded |
+| discount_pct | decimal(5,2) | 0–100; 0 when unknown |
+| discount_known | boolean | false when no discount was sent (Jan–Mar column absent, or blank) |
+| line_revenue_pkr | decimal(18,2) | qty × price × (100 − discount) / 100 |
 | _source_file, source_month, _ingest_seq | lineage | Trace back to bronze |
 
 ## Dimensions
@@ -41,7 +41,8 @@
   Khyber Pakhtunkhwa), signup_month. 420 SAMPLE customers.
 - `dim_product`: product_id, product_name, category (Cookware /
   Small Appliances / Dinnerware / Storage & Organisation / Cleaning),
-  list_price_pkr, unit_cost_pkr. 120 SAMPLE products.
+  list_price_pkr, unit_cost_pkr (decimal(18,2), validated
+  non-negative; keys unique). 120 SAMPLE products.
 - `dim_date`: order_date, order_month, order_year, month_no, month_name.
 
 ## Gold fact & marts
@@ -64,6 +65,11 @@
 ## Outputs
 
 - `quarantine_SAMPLE.csv`: rejected rows with `quarantine_reason`
-  (one per row; priority in docs/method.md).
+  (one per row; priority in docs/method.md). Reasons:
+  `null_order_line_id`, `null_order_id`, `null_customer_id`,
+  `null_product_id`, `null_channel`, `bad_order_date`,
+  `invalid_qty`, `negative_qty`, `invalid_price`,
+  `nonpositive_price`, `orphan_customer_id`, `orphan_product_id`,
+  `invalid_discount`, `discount_out_of_range`.
 - `lakehouse_summary.json`: counts, quarantine by reason, pruning
   proof, benchmark, lake file manifest (path, bytes, SHA-256 prefix).

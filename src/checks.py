@@ -14,7 +14,8 @@ import shutil
 import sys
 import tempfile
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime, timezone
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 from pathlib import Path
 
@@ -45,9 +46,9 @@ def eq(name, got, want):
 
 # ---------- independent recompute (plain Python, raw files only) ----------
 def independent():
-    customers = {r["customer_id"]: r for r in
+    customers = {r["customer_id"].strip(): r for r in
                  csv.DictReader(open(RAW / "customers_SAMPLE.csv"))}
-    products = {r["product_id"]: r for r in
+    products = {r["product_id"].strip(): r for r in
                 csv.DictReader(open(RAW / "products_SAMPLE.csv"))}
     rows, seq = [], 0
     for month in MONTHS:
@@ -63,52 +64,93 @@ def independent():
 
     reasons, valid = Counter(), []
     drift_qty = drift_price = 0
+    qty_re = re.compile(r"^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.0+)?\s*(pcs)?$",
+                        re.I)
+    price_re = re.compile(
+        r"^[+-]?(rs\.?|pkr)?\s*[+-]?(\d{1,3}(,\d{3})+|\d+)"
+        r"(\.\d{1,2})?$", re.I)
+    disc_re = re.compile(r"^[+-]?\d+(\.\d{1,2})?\s*%?$")
     for seq, source_month, r in rows:
-        def blank(k):
-            return r.get(k) in (None, "")
-        qty_m = re.match(r"^(-?\d+)", (r.get("qty") or "").strip())
-        qty = int(qty_m.group(1)) if qty_m else None
-        price_s = (r.get("unit_price_pkr") or "").replace("Rs", "") \
-            .replace(",", "").strip()
-        price = int(price_s) if price_s.lstrip("-").isdigit() else None
+        def field(k):
+            v = r.get(k)
+            return v.strip() if isinstance(v, str) else v
+        line_id, order_id = field("order_line_id"), field("order_id")
+        cust, prod = field("customer_id"), field("product_id")
+        channel = (field("channel") or "").lower() or None
+        qty_s = field("qty") or ""
+        qty = (int(re.sub(r"(?i)\s*pcs$", "", qty_s).replace(",", "")
+                   .split(".")[0])
+               if qty_re.match(qty_s) else None)
+        price_s = field("unit_price_pkr") or ""
+        price = (Decimal(re.sub(r"(?i)rs\.?|pkr|,|\s", "", price_s))
+                 if price_re.match(price_s) else None)
+        date_s = field("order_date") or ""
         try:
-            odate = date.fromisoformat((r.get("order_date") or "").strip())
+            if re.search(r"(Z|[+-]\d{2}:\d{2})$", date_s):
+                odate = (datetime.fromisoformat(
+                    date_s.replace("Z", "+00:00"))
+                    .astimezone(ZoneInfo("Asia/Karachi")).date())
+            elif "/" in date_s:
+                odate = datetime.strptime(date_s, "%d/%m/%Y").date()
+            else:
+                odate = date.fromisoformat(date_s[:10])
+                if len(date_s) > 10 and date_s[10] not in "T ":
+                    odate = None
         except ValueError:
             odate = None
-        discount = (int(r["discount_pct"])
-                    if r.get("discount_pct") not in (None, "") else None)
+        disc_s = field("discount_pct")
+        discount, disc_invalid = None, False
+        if disc_s not in (None, ""):
+            if disc_re.match(disc_s):
+                discount = Decimal(disc_s.replace("%", "").strip())
+            else:
+                disc_invalid = True
         reason = None
-        if blank("customer_id"):
+        if not line_id:
+            reason = "null_order_line_id"
+        elif not order_id:
+            reason = "null_order_id"
+        elif not cust:
             reason = "null_customer_id"
-        elif blank("product_id"):
+        elif not prod:
             reason = "null_product_id"
+        elif not channel:
+            reason = "null_channel"
         elif odate is None:
             reason = "bad_order_date"
-        elif qty is None or qty <= 0:
+        elif qty is None:
+            reason = "invalid_qty"
+        elif qty <= 0:
             reason = "negative_qty"
-        elif price is None or price <= 0:
+        elif price is None:
+            reason = "invalid_price"
+        elif price <= 0:
             reason = "nonpositive_price"
-        elif r["customer_id"] not in customers:
+        elif cust not in customers:
             reason = "orphan_customer_id"
-        elif r["product_id"] not in products:
+        elif prod not in products:
             reason = "orphan_product_id"
+        elif disc_invalid:
+            reason = "invalid_discount"
         elif discount is not None and not 0 <= discount <= 100:
             reason = "discount_out_of_range"
         if reason:
             reasons[reason] += 1
             continue
-        if "pcs" in (r.get("qty") or ""):
+        if qty_s.lower().endswith("pcs"):
             drift_qty += 1
-        if (r.get("unit_price_pkr") or "").startswith("Rs"):
+        if price_s.lower().startswith(("rs", "pkr")):
             drift_price += 1
         valid.append({
             "seq": seq, "source_month": source_month,
-            "order_line_id": r["order_line_id"], "order_id": r["order_id"],
+            "order_line_id": line_id, "order_id": order_id,
             "order_date": odate, "order_month": odate.strftime("%Y-%m"),
-            "customer_id": r["customer_id"], "product_id": r["product_id"],
-            "channel": r["channel"], "qty": qty, "price": price,
-            "discount": discount or 0, "discount_known": discount is not None,
-            "revenue": Decimal(qty * price * (100 - (discount or 0))) / 100,
+            "customer_id": cust, "product_id": prod,
+            "channel": channel, "qty": qty, "price": price,
+            "discount": discount if discount is not None else Decimal(0),
+            "discount_known": discount is not None,
+            "revenue": (Decimal(qty) * price
+                        * (100 - (discount or Decimal(0))) / 100),
         })
     kept = {}
     for v in valid:  # latest ingest wins
@@ -120,7 +162,8 @@ def independent():
             continue
         same = all(v[f] == k[f] for f in
                    ("order_id", "order_date", "customer_id", "product_id",
-                    "channel", "qty", "price", "discount"))
+                    "channel", "qty", "price", "discount",
+                    "discount_known"))
         if same:
             exact += 1
         else:
@@ -266,13 +309,13 @@ def main():
     check("raw->bronze ratio recomputed",
           abs(bench["raw_to_bronze_ratio"]
               - round(bench["raw_order_files_bytes"]
-                      / bench["bronze_parquet_bytes"], 2)) < 0.01)
+                      / bench["bronze_orders_parquet_bytes"], 2)) < 0.01)
     check("silver csv->parquet ratio recomputed",
           abs(bench["silver_csv_to_parquet_ratio"]
               - round(bench["silver_flat_csv_bytes"]
-                      / bench["silver_parquet_bytes"], 2)) < 0.01)
+                      / bench["silver_orders_parquet_bytes"], 2)) < 0.01)
     check("parquet smaller than raw",
-          bench["bronze_parquet_bytes"] < bench["raw_order_files_bytes"])
+          bench["bronze_orders_parquet_bytes"] < bench["raw_order_files_bytes"])
 
     # --- deliverables ---
     wb = load_workbook(OUT / "lakehouse_workbook_SAMPLE.xlsx")
@@ -282,7 +325,16 @@ def main():
     dash = wb["Dashboard"]
     check("dashboard total revenue is live formula",
           str(dash["B4"].value).startswith("=SUM(Monthly!F"))
-    check("dashboard margin pct is live formula", dash["B6"].value == "=B5/B4")
+    check("dashboard margin pct is live formula",
+          dash["B6"].value == "=IF(B4=0,0,B5/B4)")
+    eq("workbook RFM sheet carries every RFM customer",
+       wb["RFM"].max_row - 1, len(rfm))
+    check("dashboard RFM count formula covers the full sheet",
+          dash["B12"].value == f"=COUNTA(RFM!A2:A{len(rfm) + 1})",
+          str(dash["B12"].value))
+    check("dashboard quarantine count uses the reason column",
+          str(dash["B13"].value).startswith("=COUNTA(Quarantine!I"),
+          str(dash["B13"].value))
     monthly_ws = wb["Monthly"]
     sheet_rev = sum(monthly_ws.cell(row=i, column=6).value
                     for i in range(2, 8))
@@ -296,14 +348,20 @@ def main():
               p.exists() and p.stat().st_size > 5000,
               str(p.stat().st_size if p.exists() else "missing"))
     lic = (ROOT / "LICENSE").read_bytes()
-    canon = (ROOT.parents[3] / "LICENSE-all-rights-reserved.txt").read_bytes()
-    eq("LICENSE byte-identical canonical", hashlib.sha256(lic).hexdigest(),
-       hashlib.sha256(canon).hexdigest())
+    eq("LICENSE sha256 is the canonical all-rights-reserved text",
+       hashlib.sha256(lic).hexdigest(),
+       "a9558a36a46a778cbe40c70efaaddab24a02b3160e84227e4c5f5bdcd4a52893")
+    canon = ROOT.parents[3] / "LICENSE-all-rights-reserved.txt"
+    if canon.exists():  # Hashir's workspace only; absent in a clone
+        eq("LICENSE byte-identical canonical",
+           hashlib.sha256(lic).hexdigest(),
+           hashlib.sha256(canon.read_bytes()).hexdigest())
     eq("LICENSE 270 bytes", len(lic), 270)
     check("no duckdb file in outputs",
           not list(OUT.glob("*.duckdb")) and not list(OUT.glob("*.db")))
     total_size = sum(p.stat().st_size for p in ROOT.rglob("*") if p.is_file()
-                     and "processed" not in p.parts)
+                     and not {"processed", ".git", "__pycache__"}
+                     & set(p.parts))
     check("project size < 5MB excl. rebuildable db", total_size < 5_000_000,
           str(total_size))
 
@@ -361,6 +419,253 @@ def main():
         again = variant("drift", drift)
         eq("schema drift silver unchanged", again["silver_rows"],
            summary["silver_rows"])
+
+
+        # --- regression variants (bugs found in the 18 Dec review) ---
+        def variant_raises(name, mutate, exc_type, needle):
+            raw = td / name / "raw"
+            shutil.copytree(RAW, raw)
+            mutate(raw)
+            try:
+                pipeline.run_pipeline(
+                    raw_dir=raw, lake_dir=td / name / "lake",
+                    db_path=td / name / "lake.duckdb",
+                    out_dir=td / name / "out")
+            except exc_type as exc:
+                check(f"{name} stops with a clear error",
+                      needle in str(exc), str(exc)[:160])
+            except Exception as exc:  # wrong failure mode is a failure
+                check(f"{name} stops with a clear error", False,
+                      f"wrong exception {type(exc).__name__}: {exc}")
+            else:
+                check(f"{name} stops with a clear error", False,
+                      "pipeline ran to completion")
+
+        # crafted messy rows appended to June: every expected delta
+        # below is hand-computed, not derived from the pipeline
+        def messy(raw):
+            june = raw / "orders_2026-06_SAMPLE.csv"
+            rows = [
+                # valid after repair / normalisation
+                [" LX001 ", " OX001 ", "2026-06-10", " C0001 ", " P0001 ",
+                 " Online ", "2", "1000", "10"],
+                ["LX002", "OX002", "2026-06-10", "C0001", "P0001",
+                 "wholesale", "1,200", "100", "0"],
+                ["LX003", "OX003", "2026-06-10", "C0001", "P0001",
+                 "retail", "2", "Rs. 1,250.50", "0"],
+                ["LX004", "OX004", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "1000", "10.5%"],
+                ["LX005", "OX005", "15/06/2026", "C0001", "P0001",
+                 "retail", "1", "100", "0"],
+                ["LX006", "OX006", "2026-07-01T00:30:00+05:00", "C0001",
+                 "P0001", "online", "1", "100", "0"],
+                ["LX007", "OX007", "2026-06-30T23:30:00-05:00", "C0001",
+                 "P0001", "online", "1", "100", "0"],
+                ["LX008", "OX008", "2026-06-10", "C0001", "P0001",
+                 "wholesale", "100000", "100000", "0"],
+                # quarantined, one named reason each
+                ["", "OX101", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "100", "0"],
+                ["LX102", "", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "100", "0"],
+                ["LX103", "OX103", "2026-06-10", "C0001", "P0001",
+                 "", "1", "100", "0"],
+                ["LX104", "OX104", "2026-06-10", "C0001", "P0001",
+                 "retail", "12.5", "100", "0"],
+                ["LX105", "OX105", "2026-06-10", "C0001", "P0001",
+                 "retail", "0.5", "100", "0"],
+                ["LX106", "OX106", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "10.999", "0"],
+                ["LX107", "OX107", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "abc", "0"],
+                ["LX108", "OX108", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "100", "abc"],
+                ["LX109", "OX109", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "100", "1000"],
+                ["LX110", "OX110", "2026-06-10", "C0001", "P0001",
+                 "retail", "1", "100", "-5"],
+            ]
+            with open(june, "a", newline="") as f:
+                csv.writer(f).writerows(rows)
+        again = variant("messy", messy)
+        eq("messy rows: silver delta", again["silver_rows"],
+           summary["silver_rows"] + 8)
+        check("messy rows: revenue delta exact (decimal, no rounding, "
+              "no INT32 overflow)",
+              abs(again["silver_revenue_pkr"]
+                  - summary["silver_revenue_pkr"]
+                  - 10_000_125_496) < 0.01,
+              str(again["silver_revenue_pkr"]))
+        for reason, delta in (("null_order_line_id", 1),
+                              ("null_order_id", 1), ("null_channel", 1),
+                              ("invalid_qty", 2), ("invalid_price", 2),
+                              ("invalid_discount", 1),
+                              ("discount_out_of_range", 2)):
+            eq(f"messy rows: {reason} quarantined",
+               again["quarantine_by_reason"].get(reason, 0),
+               summary["quarantine_by_reason"].get(reason, 0) + delta)
+        eq("messy rows: timezone dates land in Karachi month",
+           again["silver_by_month"].get("2026-07"), 2)
+        eq("messy rows: future-dated counted separately",
+           again["future_dated_rows"], 2)
+        eq("messy rows: invalid discount is not 'unknown'",
+           again["discount_unknown_rows"],
+           summary["discount_unknown_rows"])
+        messy_con = duckdb.connect()
+        row = messy_con.execute(
+            "SELECT channel, qty, unit_price_pkr FROM read_parquet("
+            f"'{td}/messy/lake/silver/orders/**/*.parquet',"
+            " hive_partitioning=true)"
+            " WHERE order_line_id = 'LX001'").fetchone()
+        eq("messy rows: keys trimmed, channel normalised", row,
+           ("online", 2, Decimal("1000.00")))
+
+        # BOM headers (Excel-saved CSV) must not silently eat a month
+        def bom(raw):
+            for name in ("orders_2026-06_SAMPLE.csv",
+                         "customers_SAMPLE.csv"):
+                path = raw / name
+                path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+        again = variant("bom", bom)
+        eq("BOM headers: silver unchanged", again["silver_rows"],
+           summary["silver_rows"])
+        check("BOM headers: revenue unchanged",
+              abs(again["silver_revenue_pkr"]
+                  - summary["silver_revenue_pkr"]) < 0.01)
+
+        # exact duplicate dimension rows: deduped, gold not multiplied
+        def dup_dims(raw):
+            for name in ("customers_SAMPLE.csv", "products_SAMPLE.csv"):
+                path = raw / name
+                lines = path.read_text().splitlines()
+                path.write_text("\n".join(lines + [lines[1]]) + "\n")
+        again = variant("dupdims", dup_dims)
+        eq("duplicate dims removed and counted",
+           again["dimension_duplicates_removed"],
+           {"customers": 1, "products": 1})
+        check("duplicate dims: gold revenue = silver revenue",
+              abs(again["gold_revenue_pkr"]
+                  - again["silver_revenue_pkr"]) < 0.01,
+              f"{again['gold_revenue_pkr']} vs "
+              f"{again['silver_revenue_pkr']}")
+
+        # structural defects stop loudly, never silently
+        def dim_conflict(raw):
+            path = raw / "customers_SAMPLE.csv"
+            lines = path.read_text().splitlines()
+            changed = lines[1].replace("Central Punjab", "Sindh") \
+                if "Central Punjab" in lines[1] else lines[1] + "x"
+            path.write_text("\n".join(lines + [changed]) + "\n")
+        variant_raises("dimconflict", dim_conflict, ValueError,
+                       "conflicting duplicate")
+        def dim_bad_cost(raw):
+            path = raw / "products_SAMPLE.csv"
+            rows = list(csv.DictReader(open(path)))
+            rows[0]["unit_cost_pkr"] = "abc"
+            with open(path, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0]))
+                w.writeheader(); w.writerows(rows)
+        variant_raises("dimbadcost", dim_bad_cost, ValueError,
+                       "non-numeric unit_cost_pkr")
+        variant_raises(
+            "renamedcol",
+            lambda raw: (raw / "orders_2026-06_SAMPLE.csv").write_text(
+                (raw / "orders_2026-06_SAMPLE.csv").read_text()
+                .replace(",qty,", ",quantity,", 1)),
+            ValueError, "missing required column")
+        variant_raises("missingmonth",
+                       lambda raw: (raw / "orders_2026-03_SAMPLE.csv")
+                       .unlink(),
+                       FileNotFoundError, "missing raw input")
+        variant_raises("corruptjson",
+                       lambda raw: (raw
+                                    / "api_orders_2026-06_SAMPLE.json")
+                       .write_text("{oops"),
+                       ValueError, "not valid JSON")
+        variant_raises("extramonth",
+                       lambda raw: shutil.copy(
+                           raw / "orders_2026-06_SAMPLE.csv",
+                           raw / "orders_2026-07_SAMPLE.csv"),
+                       ValueError, "unexpected order file")
+        def all_empty(raw):
+            for month in MONTHS:
+                path = raw / f"orders_{month}_SAMPLE.csv"
+                path.write_text(path.read_text().splitlines()[0] + "\n")
+            api = raw / "api_orders_2026-06_SAMPLE.json"
+            doc = json.loads(api.read_text()); doc["orders"] = []
+            api.write_text(json.dumps(doc))
+        variant_raises("allempty", all_empty, ValueError,
+                       "no valid order lines")
+
+        # empty final month: pruning proof follows the partitions
+        # that exist (latest = May, 1 of 5), never a hard-coded June
+        def empty_june(raw):
+            path = raw / "orders_2026-06_SAMPLE.csv"
+            path.write_text(path.read_text().splitlines()[0] + "\n")
+            api = raw / "api_orders_2026-06_SAMPLE.json"
+            doc = json.loads(api.read_text()); doc["orders"] = []
+            api.write_text(json.dumps(doc))
+        again = variant("emptyjune", empty_june)
+        check("empty June: no June silver partition",
+              "2026-06" not in again["silver_by_month"])
+        eq("empty June: pruning is 1 of 5", again["pruning"]["one_month"],
+           {"files_scanned": 1, "files_total": 5})
+
+        # apostrophe in the lake path (a client's own folder name)
+        raw = td / "apos" / "raw"
+        shutil.copytree(RAW, raw)
+        again = pipeline.run_pipeline(
+            raw_dir=raw, lake_dir=td / "hashir's lake",
+            db_path=td / "apos" / "lake.duckdb",
+            out_dir=td / "apos" / "out")
+        eq("apostrophe lake path: silver unchanged",
+           again["silver_rows"], summary["silver_rows"])
+
+        # large-ish: 30k extra valid lines on top of the SAMPLE
+        def large(raw):
+            with open(raw / "orders_2026-06_SAMPLE.csv", "a",
+                      newline="") as f:
+                w = csv.writer(f)
+                for i in range(30_000):
+                    w.writerow([f"LX{100000 + i}", f"OX{100000 + i}",
+                                "2026-06-15", "C0001", "P0001",
+                                "wholesale", "1", "100", "0"])
+        again = variant("large", large)
+        eq("large variant: silver delta", again["silver_rows"],
+           summary["silver_rows"] + 30_000)
+        check("large variant: revenue delta",
+              abs(again["silver_revenue_pkr"]
+                  - summary["silver_revenue_pkr"] - 3_000_000) < 0.01)
+
+        # corrupt silver Parquet self-heals on rerun (bronze/silver
+        # are rebuilt from raw every run; the lake is not an input)
+        raw = td / "heal" / "raw"
+        shutil.copytree(RAW, raw)
+        heal = dict(raw_dir=raw, lake_dir=td / "heal" / "lake",
+                    db_path=td / "heal" / "lake.duckdb",
+                    out_dir=td / "heal" / "out")
+        pipeline.run_pipeline(**heal)
+        victim = next((td / "heal" / "lake" / "silver" / "orders")
+                      .rglob("*.parquet"))
+        victim.write_bytes(b"not parquet at all")
+        again = pipeline.run_pipeline(**heal)
+        eq("corrupt silver parquet: rerun rebuilds it",
+           again["silver_rows"], summary["silver_rows"])
+
+        # RFM quintiles are deterministic across identical rebuilds
+        rfm_runs = []
+        for i in range(2):
+            gold = pipeline.build_gold(
+                db_path=td / f"rfm{i}.duckdb", out_dir=None)
+            rfm_runs.append(gold.execute(
+                "SELECT customer_id, r_score, f_score, m_score,"
+                " segment_label FROM mart_customer_rfm"
+                " ORDER BY customer_id").fetchall())
+            gold.close()
+        eq("RFM scores identical across rebuilds", rfm_runs[0],
+           rfm_runs[1])
+        eq("RFM segments cover every customer",
+           len(rfm_runs[0]), len(rfm))
 
     print(f"checks: {COUNT - len(FAILURES)}/{COUNT} passed")
     if FAILURES:

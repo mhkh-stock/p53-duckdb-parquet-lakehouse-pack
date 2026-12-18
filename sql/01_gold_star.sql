@@ -21,8 +21,10 @@ SELECT s.order_line_id, s.order_id, s.order_date, s.order_month,
        s.customer_id, s.product_id, s.channel, s.qty,
        s.unit_price_pkr, s.discount_pct, s.discount_known,
        s.line_revenue_pkr,
-       CAST(s.qty * p.unit_cost_pkr AS DECIMAL(14, 2)) AS line_cost_pkr,
-       s.line_revenue_pkr - CAST(s.qty * p.unit_cost_pkr AS DECIMAL(14, 2))
-           AS line_margin_pkr
+       CAST(CAST(s.qty AS DECIMAL(24, 2)) * p.unit_cost_pkr
+            AS DECIMAL(18, 2)) AS line_cost_pkr,
+       s.line_revenue_pkr
+           - CAST(CAST(s.qty AS DECIMAL(24, 2)) * p.unit_cost_pkr
+                  AS DECIMAL(18, 2)) AS line_margin_pkr
 FROM read_parquet('{silver_glob}', hive_partitioning = true) s
 JOIN dim_product p USING (product_id);

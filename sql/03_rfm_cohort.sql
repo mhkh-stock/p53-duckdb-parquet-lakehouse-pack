@@ -1,6 +1,10 @@
 -- RFM-lite (recency / frequency / monetary, quintile scores) and a
 -- first-order-month cohort retention mart. Reference date is the
 -- last order date in the SAMPLE, stated in the output.
+-- NTILE ties are broken deterministically (the other RFM measures,
+-- then customer_id): without a tie-breaker DuckDB assigns tied
+-- customers to quintiles in arbitrary order, so segment counts and
+-- segment revenue changed between identical rebuilds.
 CREATE OR REPLACE TABLE mart_customer_rfm AS
 WITH agg AS (
     SELECT customer_id,
@@ -18,9 +22,12 @@ scored AS (
                AS recency_days,
            NTILE(5) OVER (ORDER BY DATE_DIFF(
                'day', last_order_date,
-               (SELECT MAX(order_date) FROM fact_order_lines)) DESC) AS r_score,
-           NTILE(5) OVER (ORDER BY orders) AS f_score,
-           NTILE(5) OVER (ORDER BY revenue_pkr) AS m_score
+               (SELECT MAX(order_date) FROM fact_order_lines)) DESC,
+               revenue_pkr, customer_id) AS r_score,
+           NTILE(5) OVER (ORDER BY orders, revenue_pkr,
+                          customer_id) AS f_score,
+           NTILE(5) OVER (ORDER BY revenue_pkr, orders,
+                          customer_id) AS m_score
     FROM agg
 )
 SELECT s.customer_id, c.customer_name, c.segment, c.region,
@@ -34,7 +41,7 @@ SELECT s.customer_id, c.customer_name, c.segment, c.region,
             ELSE 'Regular' END AS segment_label
 FROM scored s
 JOIN dim_customer c USING (customer_id)
-ORDER BY rfm_total DESC, revenue_pkr DESC;
+ORDER BY rfm_total DESC, revenue_pkr DESC, s.customer_id;
 
 CREATE OR REPLACE TABLE mart_cohort_retention AS
 WITH firsts AS (

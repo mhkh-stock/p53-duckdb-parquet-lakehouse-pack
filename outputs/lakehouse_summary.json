@@ -18,6 +18,7 @@
  "silver_rows": 8702,
  "silver_revenue_pkr": 439537535.0,
  "late_arriving_rows": 105,
+ "future_dated_rows": 0,
  "discount_unknown_rows": 3823,
  "silver_by_month": {
   "2026-01": 1287,
@@ -28,6 +29,10 @@
   "2026-06": 1803
  },
  "bronze_rows_ingested": 9009,
+ "dimension_duplicates_removed": {
+  "customers": 0,
+  "products": 0
+ },
  "pruning": {
   "one_month": {
    "files_scanned": 1,
@@ -44,23 +49,23 @@
  "benchmark": {
   "aggregation": "revenue by order_month x category, silver rows",
   "reps": 15,
-  "duckdb_parquet_ms": 7.54,
-  "pandas_csv_ms": 30.94,
-  "sqlite_ms": 10.35,
-  "sqlite_load_ms_once": 72.3,
-  "one_month_duckdb_parquet_ms": 2.91,
-  "one_month_pandas_csv_ms": 23.96,
-  "raw_order_files_bytes": 589897,
-  "bronze_parquet_bytes": 131737,
-  "silver_parquet_bytes": 159655,
-  "silver_flat_csv_bytes": 1033652,
+  "duckdb_parquet_ms": 14.7,
+  "pandas_csv_ms": 83.21,
+  "sqlite_ms": 10.48,
+  "sqlite_load_ms_once": 103.3,
+  "one_month_duckdb_parquet_ms": 3.65,
+  "one_month_pandas_csv_ms": 61.23,
+  "raw_order_files_bytes": 554999,
+  "bronze_orders_parquet_bytes": 125460,
+  "silver_orders_parquet_bytes": 154358,
+  "silver_flat_csv_bytes": 1085864,
   "engine_totals_pkr": [
    439537535.0,
    439537535.0,
    439537535.0
   ],
-  "raw_to_bronze_ratio": 4.48,
-  "silver_csv_to_parquet_ratio": 6.47
+  "raw_to_bronze_ratio": 4.42,
+  "silver_csv_to_parquet_ratio": 7.03
  },
  "lake_files": [
   {
@@ -110,38 +115,38 @@
   },
   {
    "path": "data/lake/silver/orders/order_month=2026-01/data_0.parquet",
-   "bytes": 22996,
-   "sha256": "7330fa106b581a6b"
+   "bytes": 23090,
+   "sha256": "a1e955d60dc63247"
   },
   {
    "path": "data/lake/silver/orders/order_month=2026-02/data_0.parquet",
-   "bytes": 20751,
-   "sha256": "a61d12c573bd49d1"
+   "bytes": 20923,
+   "sha256": "978ca9c68ec29b35"
   },
   {
    "path": "data/lake/silver/orders/order_month=2026-03/data_0.parquet",
-   "bytes": 24016,
-   "sha256": "b7f732cb9bc75554"
+   "bytes": 24179,
+   "sha256": "a393eca1ae6e09ee"
   },
   {
    "path": "data/lake/silver/orders/order_month=2026-04/data_0.parquet",
-   "bytes": 25289,
-   "sha256": "36a1818dfba5ab3d"
+   "bytes": 25483,
+   "sha256": "7688057887c197ea"
   },
   {
    "path": "data/lake/silver/orders/order_month=2026-05/data_0.parquet",
-   "bytes": 29009,
-   "sha256": "ee729be4309092b2"
+   "bytes": 29196,
+   "sha256": "92df27885027d8ed"
   },
   {
    "path": "data/lake/silver/orders/order_month=2026-06/data_0.parquet",
-   "bytes": 31263,
-   "sha256": "be170533973db4ae"
+   "bytes": 31487,
+   "sha256": "bc2a67cf229ba295"
   },
   {
    "path": "data/lake/silver/products.parquet",
-   "bytes": 2043,
-   "sha256": "208d7239d769d5f4"
+   "bytes": 2194,
+   "sha256": "1a637bab322d0902"
   }
  ],
  "sample": "Bahawalpur Home & Kitchen Wholesale (fictional), synthetic data, seed 53"

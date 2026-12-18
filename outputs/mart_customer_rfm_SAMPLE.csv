@@ -1,25 +1,28 @@
 customer_id,customer_name,segment,region,reference_date,last_order_date,recency_days,orders,revenue_pkr,r_score,f_score,m_score,rfm_total,segment_label
+C0295,Ayesha Raza Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-25,3,19,3224290.00,5,5,5,15,Champions
 C0251,Noor Saleem Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-26,2,20,3198997.50,5,5,5,15,Champions
 C0092,Rabia Nazir Traders,hotel,South Punjab,2026-06-28,2026-06-27,1,14,2327117.50,5,5,5,15,Champions
 C0242,Ayesha Anwar Traders,institution,Sindh,2026-06-28,2026-06-27,1,13,2216057.50,5,5,5,15,Champions
 C0283,Hamza Chaudhry Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,14,2141497.50,5,5,5,15,Champions
+C0269,Yusuf Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-28,0,11,1960772.50,5,5,5,15,Champions
 C0021,Shahid Iqbal Traders,online_reseller,Sindh,2026-06-28,2026-06-28,0,16,1951822.50,5,5,5,15,Champions
 C0049,Ali Saleem Traders,online_reseller,South Punjab,2026-06-28,2026-06-27,1,17,1879285.00,5,5,5,15,Champions
 C0260,Iqra Aslam Traders,kirana_store,South Punjab,2026-06-28,2026-06-26,2,14,1879097.50,5,5,5,15,Champions
 C0192,Zainab Tariq Traders,online_reseller,South Punjab,2026-06-28,2026-06-28,0,13,1779242.50,5,5,5,15,Champions
 C0238,Fatima Khan Traders,kirana_store,Sindh,2026-06-28,2026-06-27,1,15,1750665.00,5,5,5,15,Champions
 C0123,Usman Malik Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-27,1,15,1683587.50,5,5,5,15,Champions
-C0241,Hira Chaudhry Traders,hotel,Central Punjab,2026-06-28,2026-06-25,3,12,1589405.00,5,5,5,15,Champions
 C0089,Ayesha Chaudhry Traders,online_reseller,Central Punjab,2026-06-28,2026-06-27,1,12,1584120.00,5,5,5,15,Champions
 C0047,Noor Khan Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,14,1513467.50,5,5,5,15,Champions
-C0295,Ayesha Raza Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-25,3,19,3224290.00,4,5,5,14,Champions
 C0316,Noor Chaudhry Traders,online_reseller,South Punjab,2026-06-28,2026-06-24,4,16,3126577.50,4,5,5,14,Champions
 C0198,Ahmed Aslam Traders,online_reseller,Sindh,2026-06-28,2026-06-24,4,15,2412762.50,4,5,5,14,Champions
 C0221,Omar Khan Traders,online_reseller,Central Punjab,2026-06-28,2026-06-25,3,14,2370280.00,4,5,5,14,Champions
-C0269,Yusuf Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-28,0,11,1960772.50,5,4,5,14,Champions
+C0180,Ayesha Iqbal Traders,hotel,South Punjab,2026-06-28,2026-06-25,3,11,2106175.00,4,5,5,14,Champions
+C0032,Yusuf Nazir Traders,kirana_store,South Punjab,2026-06-28,2026-06-23,5,11,1993622.50,4,5,5,14,Champions
 C0377,Yusuf Sheikh Traders,kirana_store,Central Punjab,2026-06-28,2026-06-22,6,13,1889430.00,4,5,5,14,Champions
+C0404,Ayesha Raza Traders,online_reseller,South Punjab,2026-06-28,2026-06-24,4,11,1880105.00,4,5,5,14,Champions
 C0177,Ahmed Farooq Traders,online_reseller,Central Punjab,2026-06-28,2026-06-25,3,13,1866942.50,4,5,5,14,Champions
 C0247,Fatima Iqbal Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-25,3,14,1865400.00,4,5,5,14,Champions
+C0173,Ali Saleem Traders,institution,Central Punjab,2026-06-28,2026-06-23,5,11,1777840.00,4,5,5,14,Champions
 C0161,Noor Iqbal Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-24,4,13,1749455.00,4,5,5,14,Champions
 C0418,Omar Malik Traders,institution,Sindh,2026-06-28,2026-06-22,6,14,1731550.00,4,5,5,14,Champions
 C0087,Fatima Saleem Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,12,1703362.50,4,5,5,14,Champions
@@ -27,6 +30,7 @@ C0319,Zainab Nazir Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6
 C0063,Ayesha Sheikh Traders,hotel,Sindh,2026-06-28,2026-06-28,0,11,1681405.00,5,4,5,14,Champions
 C0060,Hira Khan Traders,kirana_store,South Punjab,2026-06-28,2026-06-27,1,11,1636937.50,5,4,5,14,Champions
 C0212,Fatima Farooq Traders,kirana_store,South Punjab,2026-06-28,2026-06-25,3,13,1624882.50,4,5,5,14,Champions
+C0241,Hira Chaudhry Traders,hotel,Central Punjab,2026-06-28,2026-06-25,3,12,1589405.00,4,5,5,14,Champions
 C0385,Hira Raza Traders,institution,Central Punjab,2026-06-28,2026-06-26,2,10,1473412.50,5,4,5,14,Champions
 C0327,Hira Farooq Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,13,1351292.50,5,5,4,14,Champions
 C0116,Zainab Iqbal Traders,online_reseller,South Punjab,2026-06-28,2026-06-28,0,12,1297232.50,5,5,4,14,Champions
@@ -36,16 +40,15 @@ C0265,Maryam Farooq Traders,restaurant,Central Punjab,2026-06-28,2026-06-27,1,12
 C0044,Hamza Iqbal Traders,kirana_store,South Punjab,2026-06-28,2026-06-28,0,12,1159615.00,5,5,4,14,Champions
 C0211,Omar Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-27,1,15,1146650.00,5,5,4,14,Champions
 C0391,Ali Raza Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,12,2496335.00,3,5,5,13,Regular
+C0243,Shahid Sheikh Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-19,9,11,2426565.00,3,5,5,13,Regular
 C0068,Bilal Raza Traders,online_reseller,South Punjab,2026-06-28,2026-06-16,12,12,2325030.00,3,5,5,13,Regular
 C0165,Noor Sheikh Traders,kirana_store,Central Punjab,2026-06-28,2026-06-17,11,15,2158597.50,3,5,5,13,Regular
 C0073,Shahid Tariq Traders,institution,Central Punjab,2026-06-28,2026-06-18,10,13,2132330.00,3,5,5,13,Regular
-C0180,Ayesha Iqbal Traders,hotel,South Punjab,2026-06-28,2026-06-25,3,11,2106175.00,4,4,5,13,Champions
-C0032,Yusuf Nazir Traders,kirana_store,South Punjab,2026-06-28,2026-06-23,5,11,1993622.50,4,4,5,13,Champions
+C0229,Fatima Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-17,11,11,2033250.00,3,5,5,13,Regular
 C0109,Rabia Chaudhry Traders,restaurant,Central Punjab,2026-06-28,2026-06-22,6,10,1974455.00,4,4,5,13,Champions
 C0055,Ayesha Iqbal Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-16,12,14,1943290.00,3,5,5,13,Regular
-C0404,Ayesha Raza Traders,online_reseller,South Punjab,2026-06-28,2026-06-24,4,11,1880105.00,4,4,5,13,Champions
 C0003,Hira Iqbal Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,12,1795222.50,3,5,5,13,Regular
-C0173,Ali Saleem Traders,institution,Central Punjab,2026-06-28,2026-06-23,5,11,1777840.00,4,4,5,13,Champions
+C0280,Bilal Khan Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,10,1703525.00,4,4,5,13,Champions
 C0104,Ahmed Khan Traders,institution,South Punjab,2026-06-28,2026-06-18,10,15,1658405.00,3,5,5,13,Regular
 C0093,Hira Sheikh Traders,hotel,Central Punjab,2026-06-28,2026-06-19,9,13,1610287.50,3,5,5,13,Regular
 C0037,Yusuf Raza Traders,restaurant,Central Punjab,2026-06-28,2026-06-20,8,12,1604622.50,3,5,5,13,Regular
@@ -65,11 +68,8 @@ C0163,Zainab Saleem Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-24,
 C0218,Fatima Raza Traders,hotel,Sindh,2026-06-28,2026-06-27,1,11,1131205.00,5,4,4,13,Champions
 C0020,Usman Nazir Traders,hotel,South Punjab,2026-06-28,2026-06-27,1,12,1047452.50,5,5,3,13,Champions
 C0171,Yusuf Tariq Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-27,1,12,1023367.50,5,5,3,13,Champions
-C0315,Rabia Farooq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,11,889647.50,5,5,3,13,Champions
-C0243,Shahid Sheikh Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-19,9,11,2426565.00,3,4,5,12,Regular
 C0365,Omar Iqbal Traders,institution,Central Punjab,2026-06-28,2026-06-10,18,15,2270262.50,2,5,5,12,At risk
 C0110,Ayesha Raza Traders,hotel,Sindh,2026-06-28,2026-06-24,4,9,2241487.50,4,3,5,12,Regular
-C0229,Fatima Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-17,11,11,2033250.00,3,4,5,12,Regular
 C0053,Bilal Raza Traders,hotel,Central Punjab,2026-06-28,2026-06-16,12,10,2032450.00,3,4,5,12,Regular
 C0296,Fatima Tariq Traders,hotel,South Punjab,2026-06-28,2026-06-14,14,14,1943255.00,2,5,5,12,At risk
 C0323,Usman Raza Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-11,17,11,1919790.00,2,5,5,12,At risk
@@ -77,8 +77,8 @@ C0075,Noor Nazir Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-10,18,
 C0028,Fatima Sheikh Traders,hotel,Sindh,2026-06-28,2026-06-08,20,12,1880690.00,2,5,5,12,At risk
 C0320,Zainab Sheikh Traders,kirana_store,South Punjab,2026-06-28,2026-06-13,15,14,1764460.00,2,5,5,12,At risk
 C0330,Noor Chaudhry Traders,restaurant,Sindh,2026-06-28,2026-06-11,17,12,1715952.50,2,5,5,12,At risk
-C0280,Bilal Khan Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,10,1703525.00,3,4,5,12,Regular
 C0197,Ayesha Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-20,8,11,1620357.50,3,4,5,12,Regular
+C0025,Noor Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-26,2,6,1581777.50,5,2,5,12,New / promising
 C0012,Fatima Aslam Traders,online_reseller,South Punjab,2026-06-28,2026-06-19,9,10,1566850.00,3,4,5,12,Regular
 C0101,Fatima Raza Traders,institution,Central Punjab,2026-06-28,2026-06-21,7,11,1556030.00,3,4,5,12,Regular
 C0356,Zainab Khan Traders,institution,South Punjab,2026-06-28,2026-06-19,9,11,1527905.00,3,4,5,12,Regular
@@ -93,12 +93,10 @@ C0216,Omar Khan Traders,online_reseller,South Punjab,2026-06-28,2026-06-21,7,12,
 C0239,Shahid Iqbal Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-26,2,8,1315367.50,5,3,4,12,Regular
 C0183,Rabia Tariq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,11,1302077.50,4,4,4,12,Champions
 C0115,Maryam Farooq Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,9,1281315.00,5,3,4,12,Regular
-C0339,Maryam Aslam Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-15,13,12,1268232.50,3,5,4,12,Regular
 C0299,Hamza Chaudhry Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-24,4,11,1262592.50,4,4,4,12,Champions
 C0201,Hira Nazir Traders,hotel,Central Punjab,2026-06-28,2026-06-26,2,9,1242480.00,5,3,4,12,Regular
 C0051,Ahmed Chaudhry Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-17,11,15,1227022.50,3,5,4,12,Regular
 C0071,Iqra Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-27,1,9,1153225.00,5,3,4,12,Regular
-C0233,Ali Raza Traders,institution,Central Punjab,2026-06-28,2026-06-19,9,11,1146915.00,3,5,4,12,Regular
 C0045,Ali Raza Traders,online_reseller,Central Punjab,2026-06-28,2026-06-25,3,10,1132092.50,4,4,4,12,Champions
 C0397,Hamza Tariq Traders,hotel,Central Punjab,2026-06-28,2026-06-28,0,9,1129405.00,5,3,4,12,Regular
 C0085,Rabia Anwar Traders,restaurant,Central Punjab,2026-06-28,2026-06-27,1,10,1127100.00,5,4,3,12,Champions
@@ -110,10 +108,10 @@ C0250,Maryam Farooq Traders,kirana_store,Sindh,2026-06-28,2026-06-26,2,10,950500
 C0126,Noor Nazir Traders,kirana_store,Central Punjab,2026-06-28,2026-06-27,1,10,921565.00,5,4,3,12,Champions
 C0396,Maryam Khan Traders,institution,South Punjab,2026-06-28,2026-06-28,0,10,906802.50,5,4,3,12,Champions
 C0022,Zainab Farooq Traders,kirana_store,Sindh,2026-06-28,2026-06-27,1,10,896112.50,5,4,3,12,Champions
+C0315,Rabia Farooq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,11,889647.50,5,4,3,12,Champions
 C0347,Shahid Iqbal Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-08,20,10,1910795.00,2,4,5,11,At risk
 C0014,Rabia Sheikh Traders,institution,Central Punjab,2026-06-28,2026-06-06,22,11,1723290.00,2,4,5,11,At risk
 C0259,Iqra Raza Traders,institution,Sindh,2026-06-28,2026-06-03,25,13,1582015.00,1,5,5,11,At risk
-C0025,Noor Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-06-26,2,6,1581777.50,5,1,5,11,New / promising
 C0164,Bilal Chaudhry Traders,online_reseller,South Punjab,2026-06-28,2026-06-17,11,9,1565447.50,3,3,5,11,Regular
 C0042,Hira Nazir Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-19,9,8,1470592.50,3,3,5,11,Regular
 C0008,Shahid Sheikh Traders,restaurant,South Punjab,2026-06-28,2026-06-13,15,11,1465415.00,2,4,5,11,At risk
@@ -121,8 +119,7 @@ C0059,Rabia Aslam Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,
 C0248,Bilal Saleem Traders,institution,South Punjab,2026-06-28,2026-06-20,8,10,1377587.50,3,4,4,11,Regular
 C0127,Maryam Sheikh Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-11,17,15,1349090.00,2,5,4,11,At risk
 C0270,Hamza Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-17,11,10,1319690.00,3,4,4,11,Regular
-C0146,Fatima Saleem Traders,restaurant,Sindh,2026-06-28,2026-06-09,19,11,1313255.00,2,5,4,11,At risk
-C0252,Maryam Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-09,19,11,1305000.00,2,5,4,11,At risk
+C0339,Maryam Aslam Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-15,13,12,1268232.50,2,5,4,11,At risk
 C0381,Rabia Aslam Traders,institution,Central Punjab,2026-06-28,2026-06-20,8,11,1265000.00,3,4,4,11,Regular
 C0026,Ahmed Saleem Traders,online_reseller,Sindh,2026-06-28,2026-06-17,11,10,1235627.50,3,4,4,11,Regular
 C0077,Maryam Anwar Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-13,15,14,1232820.00,2,5,4,11,At risk
@@ -131,12 +128,12 @@ C0194,Omar Nazir Traders,institution,Sindh,2026-06-28,2026-06-25,3,8,1206502.50,
 C0403,Zainab Sheikh Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-14,14,12,1201687.50,2,5,4,11,At risk
 C0375,Fatima Tariq Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-16,12,10,1199820.00,3,4,4,11,Regular
 C0349,Noor Khan Traders,kirana_store,Central Punjab,2026-06-28,2026-06-12,16,12,1193267.50,2,5,4,11,At risk
-C0300,Omar Khan Traders,hotel,South Punjab,2026-06-28,2026-06-14,14,11,1164340.00,2,5,4,11,At risk
+C0193,Iqra Saleem Traders,institution,Central Punjab,2026-06-28,2026-06-28,0,6,1192995.00,5,2,4,11,New / promising
+C0233,Ali Raza Traders,institution,Central Punjab,2026-06-28,2026-06-19,9,11,1146915.00,3,4,4,11,Regular
 C0174,Fatima Sheikh Traders,institution,Sindh,2026-06-28,2026-06-16,12,14,1099232.50,3,5,3,11,Regular
 C0372,Maryam Raza Traders,institution,South Punjab,2026-06-28,2026-06-23,5,11,1095770.00,4,4,3,11,Champions
-C0154,Rabia Tariq Traders,restaurant,Central Punjab,2026-06-28,2026-06-21,7,11,1064047.50,3,5,3,11,Regular
 C0289,Ayesha Anwar Traders,institution,Central Punjab,2026-06-28,2026-06-28,0,9,1056780.00,5,3,3,11,Regular
-C0027,Bilal Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,11,1006512.50,3,5,3,11,Regular
+C0027,Bilal Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,11,1006512.50,4,4,3,11,Champions
 C0009,Rabia Sheikh Traders,hotel,Central Punjab,2026-06-28,2026-06-23,5,11,998510.00,4,4,3,11,Champions
 C0134,Rabia Anwar Traders,online_reseller,Sindh,2026-06-28,2026-06-28,0,9,990062.50,5,3,3,11,Regular
 C0166,Yusuf Khan Traders,restaurant,Sindh,2026-06-28,2026-06-22,6,10,953687.50,4,4,3,11,Champions
@@ -155,6 +152,7 @@ C0031,Fatima Saleem Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-1
 C0359,Bilal Tariq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-12,16,9,2047162.50,2,3,5,10,At risk
 C0150,Rabia Sheikh Traders,online_reseller,Sindh,2026-06-28,2026-06-19,9,7,2016725.00,3,2,5,10,Regular
 C0341,Iqra Tariq Traders,institution,Central Punjab,2026-06-28,2026-05-27,32,10,1741455.00,1,4,5,10,At risk
+C0155,Iqra Khan Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-14,14,8,1529410.00,2,3,5,10,At risk
 C0064,Ahmed Raza Traders,kirana_store,South Punjab,2026-06-28,2026-06-07,21,8,1523347.50,2,3,5,10,At risk
 C0414,Ahmed Saleem Traders,hotel,Sindh,2026-06-28,2026-06-19,9,7,1522122.50,3,2,5,10,Regular
 C0326,Yusuf Tariq Traders,kirana_store,Sindh,2026-06-28,2026-06-10,18,9,1521902.50,2,3,5,10,At risk
@@ -162,19 +160,27 @@ C0169,Ahmed Khan Traders,institution,Central Punjab,2026-06-28,2026-06-12,16,10,
 C0321,Usman Farooq Traders,restaurant,Central Punjab,2026-06-28,2026-06-05,23,13,1439835.00,1,5,4,10,At risk
 C0274,Omar Malik Traders,online_reseller,Sindh,2026-06-28,2026-06-03,25,12,1421550.00,1,5,4,10,At risk
 C0291,Noor Saleem Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-10,18,10,1412172.50,2,4,4,10,At risk
+C0102,Shahid Tariq Traders,kirana_store,Sindh,2026-06-28,2026-06-15,13,8,1383867.50,3,3,4,10,Regular
+C0145,Yusuf Nazir Traders,hotel,Central Punjab,2026-06-28,2026-06-24,4,6,1373712.50,4,2,4,10,New / promising
+C0286,Shahid Nazir Traders,kirana_store,Sindh,2026-06-28,2026-06-15,13,9,1326325.00,3,3,4,10,Regular
 C0310,Ali Raza Traders,kirana_store,Sindh,2026-06-28,2026-06-08,20,11,1325760.00,2,4,4,10,At risk
+C0146,Fatima Saleem Traders,restaurant,Sindh,2026-06-28,2026-06-09,19,11,1313255.00,2,4,4,10,At risk
+C0252,Maryam Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-09,19,11,1305000.00,2,4,4,10,At risk
 C0137,Hira Khan Traders,hotel,Central Punjab,2026-06-28,2026-06-09,19,10,1274815.00,2,4,4,10,At risk
+C0206,Hira Nazir Traders,kirana_store,Sindh,2026-06-28,2026-06-21,7,8,1265370.00,3,3,4,10,Regular
 C0095,Shahid Chaudhry Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-17,11,8,1230435.00,3,3,4,10,Regular
 C0380,Rabia Khan Traders,online_reseller,South Punjab,2026-06-28,2026-06-08,20,10,1220990.00,2,4,4,10,At risk
-C0193,Iqra Saleem Traders,institution,Central Punjab,2026-06-28,2026-06-28,0,6,1192995.00,5,1,4,10,New / promising
 C0281,Yusuf Khan Traders,hotel,Central Punjab,2026-06-28,2026-06-17,11,9,1184037.50,3,3,4,10,Regular
 C0187,Maryam Saleem Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-11,17,10,1174422.50,2,4,4,10,At risk
+C0300,Omar Khan Traders,hotel,South Punjab,2026-06-28,2026-06-14,14,11,1164340.00,2,4,4,10,At risk
+C0107,Fatima Aslam Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,8,1163850.00,3,3,4,10,Regular
 C0348,Ayesha Iqbal Traders,online_reseller,South Punjab,2026-06-28,2026-06-13,15,11,1160475.00,2,4,4,10,At risk
 C0041,Iqra Chaudhry Traders,institution,Central Punjab,2026-06-28,2026-06-14,14,10,1148320.00,2,4,4,10,At risk
 C0400,Zainab Chaudhry Traders,online_reseller,South Punjab,2026-06-28,2026-06-17,11,8,1142505.00,3,3,4,10,Regular
 C0398,Ayesha Anwar Traders,restaurant,Sindh,2026-06-28,2026-06-18,10,9,1137252.50,3,3,4,10,Regular
 C0308,Fatima Anwar Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,9,1131077.50,3,3,4,10,Regular
 C0030,Omar Raza Traders,kirana_store,Sindh,2026-06-28,2026-06-23,5,9,1125227.50,4,3,3,10,Regular
+C0154,Rabia Tariq Traders,restaurant,Central Punjab,2026-06-28,2026-06-21,7,11,1064047.50,3,4,3,10,Regular
 C0024,Omar Farooq Traders,restaurant,South Punjab,2026-06-28,2026-06-23,5,9,1047855.00,4,3,3,10,Regular
 C0208,Maryam Malik Traders,institution,South Punjab,2026-06-28,2026-06-23,5,9,1044162.50,4,3,3,10,Regular
 C0408,Ahmed Iqbal Traders,kirana_store,South Punjab,2026-06-28,2026-06-23,5,9,1040100.00,4,3,3,10,Regular
@@ -185,6 +191,7 @@ C0130,Ayesha Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-27,1,7,972610.00,5,
 C0249,Shahid Khan Traders,online_reseller,Central Punjab,2026-06-28,2026-06-24,4,9,959050.00,4,3,3,10,Regular
 C0288,Bilal Tariq Traders,online_reseller,South Punjab,2026-06-28,2026-06-18,10,10,958695.00,3,4,3,10,Regular
 C0293,Usman Tariq Traders,restaurant,Central Punjab,2026-06-28,2026-06-16,12,10,916257.50,3,4,3,10,Regular
+C0287,Rabia Tariq Traders,restaurant,South Punjab,2026-06-28,2026-06-22,6,8,903977.50,4,3,3,10,Regular
 C0387,Noor Sheikh Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-27,1,6,903772.50,5,2,3,10,New / promising
 C0419,Ayesha Chaudhry Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,10,899002.50,3,4,3,10,Regular
 C0325,Zainab Khan Traders,online_reseller,Central Punjab,2026-06-28,2026-06-23,5,9,897372.50,4,3,3,10,Regular
@@ -192,44 +199,41 @@ C0350,Ali Saleem Traders,institution,Central Punjab,2026-06-28,2026-06-28,0,7,88
 C0236,Ali Aslam Traders,online_reseller,South Punjab,2026-06-28,2026-06-25,3,8,866887.50,4,3,3,10,Regular
 C0023,Hamza Sheikh Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,10,793375.00,4,4,2,10,Champions
 C0322,Shahid Raza Traders,kirana_store,Sindh,2026-06-28,2026-06-27,1,8,784140.00,5,3,2,10,Regular
-C0292,Ali Saleem Traders,kirana_store,South Punjab,2026-06-28,2026-06-27,1,8,770617.50,5,3,2,10,Regular
-C0304,Bilal Iqbal Traders,online_reseller,South Punjab,2026-06-28,2026-06-27,1,8,620190.00,5,3,2,10,Regular
 C0011,Yusuf Nazir Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-28,0,9,596612.50,5,3,2,10,Regular
 C0004,Fatima Chaudhry Traders,kirana_store,South Punjab,2026-06-28,2026-06-06,22,6,2080657.50,2,2,5,9,Dormant
 C0007,Hamza Chaudhry Traders,kirana_store,Sindh,2026-06-28,2026-06-02,26,9,1922870.00,1,3,5,9,At risk
-C0155,Iqra Khan Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-14,14,8,1529410.00,2,2,5,9,Dormant
 C0416,Ali Tariq Traders,restaurant,South Punjab,2026-06-28,2026-06-12,16,9,1459745.00,2,3,4,9,At risk
 C0191,Fatima Chaudhry Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-05,23,11,1420350.00,1,4,4,9,At risk
-C0145,Yusuf Nazir Traders,hotel,Central Punjab,2026-06-28,2026-06-24,4,6,1373712.50,4,1,4,9,New / promising
-C0286,Shahid Nazir Traders,kirana_store,Sindh,2026-06-28,2026-06-15,13,9,1326325.00,2,3,4,9,At risk
-C0206,Hira Nazir Traders,kirana_store,Sindh,2026-06-28,2026-06-21,7,8,1265370.00,3,2,4,9,Regular
 C0302,Omar Anwar Traders,kirana_store,Sindh,2026-06-28,2026-06-10,18,8,1239835.00,2,3,4,9,At risk
-C0107,Fatima Aslam Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,8,1163850.00,3,2,4,9,Regular
 C0139,Omar Chaudhry Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-04,24,12,1126627.50,1,5,3,9,At risk
 C0412,Hamza Nazir Traders,online_reseller,South Punjab,2026-06-28,2026-05-16,43,13,1093642.50,1,5,3,9,At risk
 C0297,Zainab Saleem Traders,online_reseller,Central Punjab,2026-06-28,2026-06-26,2,5,1083340.00,5,1,3,9,New / promising
 C0136,Omar Nazir Traders,restaurant,South Punjab,2026-06-28,2026-06-18,10,8,1081765.00,3,3,3,9,Regular
 C0405,Ahmed Sheikh Traders,online_reseller,Central Punjab,2026-06-28,2026-05-28,31,16,1081057.50,1,5,3,9,At risk
+C0255,Hira Iqbal Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-24,4,6,999660.00,4,2,3,9,New / promising
+C0226,Hira Khan Traders,institution,Sindh,2026-06-28,2026-06-23,5,6,987135.00,4,2,3,9,New / promising
 C0256,Noor Chaudhry Traders,kirana_store,South Punjab,2026-06-28,2026-06-28,0,5,986390.00,5,1,3,9,New / promising
+C0036,Hamza Raza Traders,restaurant,South Punjab,2026-06-28,2026-06-22,6,7,945710.00,4,2,3,9,New / promising
 C0106,Usman Sheikh Traders,kirana_store,Sindh,2026-06-28,2026-06-17,11,8,911000.00,3,3,3,9,Regular
-C0287,Rabia Tariq Traders,restaurant,South Punjab,2026-06-28,2026-06-22,6,8,903977.50,4,2,3,9,New / promising
 C0333,Noor Malik Traders,institution,Central Punjab,2026-06-28,2026-06-23,5,9,843685.00,4,3,2,9,Regular
 C0312,Ali Nazir Traders,hotel,South Punjab,2026-06-28,2026-06-26,2,7,826410.00,5,2,2,9,New / promising
+C0292,Ali Saleem Traders,kirana_store,South Punjab,2026-06-28,2026-06-27,1,8,770617.50,5,2,2,9,New / promising
 C0099,Rabia Khan Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-23,5,9,757690.00,4,3,2,9,Regular
-C0209,Ahmed Anwar Traders,restaurant,Central Punjab,2026-06-28,2026-06-25,3,8,729250.00,4,3,2,9,Regular
+C0001,Usman Tariq Traders,institution,Central Punjab,2026-06-28,2026-06-22,6,9,745272.50,4,3,2,9,Regular
 C0417,Usman Farooq Traders,online_reseller,Central Punjab,2026-06-28,2026-06-28,0,6,717590.00,5,2,2,9,New / promising
 C0179,Bilal Aslam Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-20,8,10,703125.00,3,4,2,9,Regular
 C0223,Maryam Nazir Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-23,5,9,691285.00,4,3,2,9,Regular
 C0345,Usman Chaudhry Traders,kirana_store,Central Punjab,2026-06-28,2026-06-20,8,10,660502.50,3,4,2,9,Regular
 C0318,Omar Malik Traders,hotel,Sindh,2026-06-28,2026-06-07,21,14,647060.00,2,5,2,9,At risk
 C0142,Hira Tariq Traders,online_reseller,Sindh,2026-06-28,2026-06-28,0,8,629950.00,5,2,2,9,New / promising
+C0304,Bilal Iqbal Traders,online_reseller,South Punjab,2026-06-28,2026-06-27,1,8,620190.00,5,2,2,9,New / promising
 C0262,Fatima Chaudhry Traders,online_reseller,Sindh,2026-06-28,2026-06-28,0,7,617335.00,5,2,2,9,New / promising
 C0061,Noor Chaudhry Traders,restaurant,Central Punjab,2026-06-28,2026-06-24,4,11,585402.50,4,4,1,9,Champions
 C0306,Yusuf Aslam Traders,institution,Sindh,2026-06-28,2026-06-26,2,9,568322.50,5,3,1,9,Regular
 C0167,Shahid Raza Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-26,2,9,327932.50,5,3,1,9,Regular
 C0205,Maryam Malik Traders,online_reseller,Central Punjab,2026-06-28,2026-05-09,50,6,1665965.00,1,2,5,8,Dormant
 C0222,Maryam Nazir Traders,online_reseller,Sindh,2026-06-28,2026-06-09,19,6,1430387.50,2,2,4,8,Dormant
-C0102,Shahid Tariq Traders,kirana_store,Sindh,2026-06-28,2026-06-15,13,8,1383867.50,2,2,4,8,Dormant
+C0019,Rabia Tariq Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-05-27,32,8,1326997.50,1,3,4,8,At risk
 C0178,Hamza Saleem Traders,kirana_store,Sindh,2026-06-28,2026-06-04,24,8,1294495.00,1,3,4,8,At risk
 C0378,Omar Khan Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-05-26,33,9,1277075.00,1,3,4,8,At risk
 C0084,Hira Nazir Traders,restaurant,Central Punjab,2026-06-28,2026-06-01,27,9,1235610.00,1,3,4,8,At risk
@@ -239,16 +243,16 @@ C0076,Hira Tariq Traders,hotel,South Punjab,2026-06-28,2026-06-13,15,7,1156600.0
 C0111,Ahmed Saleem Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-04,24,10,1128417.50,1,4,3,8,At risk
 C0118,Ayesha Anwar Traders,restaurant,Sindh,2026-06-28,2026-06-13,15,8,1081940.00,2,3,3,8,At risk
 C0388,Ayesha Tariq Traders,online_reseller,South Punjab,2026-06-28,2026-06-16,12,7,1056690.00,3,2,3,8,Regular
+C0217,Ayesha Sheikh Traders,restaurant,Sindh,2026-06-28,2026-06-08,20,8,1055250.00,2,3,3,8,At risk
 C0267,Shahid Farooq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-02,26,10,1017890.00,1,4,3,8,At risk
-C0255,Hira Iqbal Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-24,4,6,999660.00,4,1,3,8,New / promising
+C0033,Bilal Iqbal Traders,institution,Central Punjab,2026-06-28,2026-06-08,20,8,1002590.00,2,3,3,8,At risk
 C0103,Zainab Malik Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-05-13,46,10,990420.00,1,4,3,8,At risk
 C0056,Usman Tariq Traders,hotel,Central Punjab,2026-06-28,2026-06-03,25,10,988140.00,1,4,3,8,At risk
 C0284,Omar Chaudhry Traders,kirana_store,South Punjab,2026-06-28,2026-06-20,8,6,987990.00,3,2,3,8,Regular
-C0226,Hira Khan Traders,institution,Sindh,2026-06-28,2026-06-23,5,6,987135.00,4,1,3,8,New / promising
 C0338,Rabia Raza Traders,institution,Sindh,2026-06-28,2026-06-10,18,9,980775.00,2,3,3,8,At risk
-C0036,Hamza Raza Traders,restaurant,South Punjab,2026-06-28,2026-06-22,6,7,945710.00,3,2,3,8,Regular
 C0311,Ayesha Anwar Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-20,8,6,893587.50,3,2,3,8,Regular
 C0279,Ahmed Sheikh Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-10,18,9,873002.50,2,3,3,8,At risk
+C0337,Ahmed Saleem Traders,restaurant,Central Punjab,2026-06-28,2026-06-13,15,8,871645.00,2,3,3,8,At risk
 C0215,Iqra Farooq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-21,7,7,870497.50,3,2,3,8,Regular
 C0278,Yusuf Khan Traders,institution,Sindh,2026-06-28,2026-06-22,6,5,847070.00,4,1,3,8,New / promising
 C0383,Ahmed Saleem Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-05-21,38,11,846862.50,1,4,3,8,At risk
@@ -256,98 +260,88 @@ C0273,Rabia Chaudhry Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-
 C0253,Omar Khan Traders,hotel,Central Punjab,2026-06-28,2026-06-19,9,9,835647.50,3,3,2,8,Regular
 C0175,Yusuf Raza Traders,institution,Sindh,2026-06-28,2026-06-22,6,7,831905.00,4,2,2,8,New / promising
 C0105,Rabia Malik Traders,institution,Central Punjab,2026-06-28,2026-06-17,11,8,809030.00,3,3,2,8,Regular
+C0335,Rabia Tariq Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-13,15,10,798950.00,2,4,2,8,At risk
 C0122,Fatima Anwar Traders,kirana_store,Sindh,2026-06-28,2026-06-25,3,7,777535.00,4,2,2,8,New / promising
-C0001,Usman Tariq Traders,institution,Central Punjab,2026-06-28,2026-06-22,6,9,745272.50,3,3,2,8,Regular
 C0245,Fatima Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-13,15,10,734375.00,2,4,2,8,At risk
+C0209,Ahmed Anwar Traders,restaurant,Central Punjab,2026-06-28,2026-06-25,3,8,729250.00,4,2,2,8,New / promising
 C0058,Shahid Iqbal Traders,online_reseller,Sindh,2026-06-28,2026-06-23,5,8,696587.50,4,2,2,8,New / promising
 C0015,Hira Tariq Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-10,18,11,652195.00,2,4,2,8,At risk
 C0313,Yusuf Tariq Traders,restaurant,Central Punjab,2026-06-28,2026-06-16,12,9,635350.00,3,3,2,8,Regular
 C0351,Shahid Malik Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-26,2,6,620690.00,5,1,2,8,New / promising
-C0244,Hamza Anwar Traders,kirana_store,South Punjab,2026-06-28,2026-06-07,21,10,600637.50,2,4,2,8,At risk
-C0294,Zainab Nazir Traders,online_reseller,Central Punjab,2026-06-28,2026-06-22,6,8,597270.00,4,2,2,8,New / promising
 C0353,Shahid Sheikh Traders,hotel,Central Punjab,2026-06-28,2026-06-26,2,5,596340.00,5,1,2,8,New / promising
-C0131,Hira Saleem Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-25,3,8,555200.00,4,3,1,8,Regular
-C0072,Rabia Malik Traders,restaurant,South Punjab,2026-06-28,2026-06-23,5,8,547885.00,4,3,1,8,Regular
 C0094,Shahid Iqbal Traders,online_reseller,Sindh,2026-06-28,2026-06-25,3,9,525032.50,4,3,1,8,Regular
 C0133,Rabia Malik Traders,online_reseller,Central Punjab,2026-06-28,2026-06-24,4,9,455735.00,4,3,1,8,Regular
 C0371,Rabia Khan Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-26,2,7,423025.00,5,2,1,8,New / promising
-C0035,Usman Nazir Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,9,422137.50,4,3,1,8,Regular
-C0361,Noor Chaudhry Traders,online_reseller,Central Punjab,2026-06-28,2026-06-27,1,6,332715.00,5,2,1,8,New / promising
 C0117,Shahid Anwar Traders,restaurant,Central Punjab,2026-06-28,2026-06-28,0,8,201020.00,5,2,1,8,New / promising
-C0019,Rabia Tariq Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-05-27,32,8,1326997.50,1,2,4,7,Dormant
+C0080,Yusuf Aslam Traders,hotel,South Punjab,2026-06-28,2026-05-27,32,6,1311682.50,1,2,4,7,Dormant
 C0237,Ali Aslam Traders,institution,Central Punjab,2026-06-28,2026-05-14,45,7,1302702.50,1,2,4,7,Dormant
+C0114,Yusuf Khan Traders,institution,Sindh,2026-06-28,2026-04-21,68,6,1141572.50,1,2,4,7,Dormant
 C0147,Usman Farooq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-05-14,45,6,1140462.50,1,2,4,7,Dormant
 C0002,Noor Anwar Traders,online_reseller,Sindh,2026-06-28,2026-06-21,7,5,1072052.50,3,1,3,7,Regular
 C0276,Hamza Saleem Traders,restaurant,South Punjab,2026-06-28,2026-04-01,88,9,1062167.50,1,3,3,7,At risk
 C0352,Yusuf Nazir Traders,online_reseller,South Punjab,2026-06-28,2026-06-07,21,6,1059465.00,2,2,3,7,Dormant
-C0217,Ayesha Sheikh Traders,restaurant,Sindh,2026-06-28,2026-06-08,20,8,1055250.00,2,2,3,7,Dormant
+C0328,Rabia Khan Traders,hotel,South Punjab,2026-06-28,2026-05-07,52,8,1009790.00,1,3,3,7,At risk
 C0343,Noor Nazir Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-04,24,9,1007585.00,1,3,3,7,At risk
-C0033,Bilal Iqbal Traders,institution,Central Punjab,2026-06-28,2026-06-08,20,8,1002590.00,2,2,3,7,Dormant
 C0344,Fatima Raza Traders,hotel,South Punjab,2026-06-28,2026-06-13,15,7,936925.00,2,2,3,7,Dormant
 C0125,Hira Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-05-16,43,8,923130.00,1,3,3,7,At risk
 C0148,Ayesha Sheikh Traders,kirana_store,South Punjab,2026-06-28,2026-06-08,20,6,907377.50,2,2,3,7,Dormant
+C0149,Omar Malik Traders,institution,Central Punjab,2026-06-28,2026-05-07,52,8,898137.50,1,3,3,7,At risk
 C0129,Ayesha Nazir Traders,institution,Central Punjab,2026-06-28,2026-06-04,24,9,878322.50,1,3,3,7,At risk
-C0337,Ahmed Saleem Traders,restaurant,Central Punjab,2026-06-28,2026-06-13,15,8,871645.00,2,2,3,7,Dormant
 C0088,Ayesha Anwar Traders,institution,South Punjab,2026-06-28,2026-06-16,12,7,845290.00,3,2,2,7,Regular
 C0066,Noor Raza Traders,institution,Sindh,2026-06-28,2026-06-21,7,6,844537.50,3,2,2,7,Regular
 C0078,Ali Tariq Traders,hotel,Sindh,2026-06-28,2026-06-22,6,5,830995.00,4,1,2,7,New / promising
 C0234,Hira Aslam Traders,restaurant,Sindh,2026-06-28,2026-06-24,4,5,830245.00,4,1,2,7,New / promising
-C0335,Rabia Tariq Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-13,15,10,798950.00,2,3,2,7,At risk
-C0005,Shahid Sheikh Traders,restaurant,Central Punjab,2026-06-28,2026-06-10,18,8,742947.50,2,3,2,7,At risk
+C0128,Ayesha Aslam Traders,institution,South Punjab,2026-06-28,2026-06-14,14,8,792962.50,2,3,2,7,At risk
+C0235,Iqra Raza Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-16,12,6,785805.00,3,2,2,7,Regular
+C0336,Yusuf Khan Traders,institution,Sindh,2026-06-28,2026-06-17,11,6,779150.00,3,2,2,7,Regular
+C0050,Hamza Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-22,6,5,736525.00,4,1,2,7,New / promising
 C0070,Hira Raza Traders,institution,Central Punjab,2026-06-28,2026-06-20,8,7,686370.00,3,2,2,7,Regular
+C0244,Hamza Anwar Traders,kirana_store,South Punjab,2026-06-28,2026-06-07,21,10,600637.50,2,3,2,7,At risk
+C0294,Zainab Nazir Traders,online_reseller,Central Punjab,2026-06-28,2026-06-22,6,8,597270.00,3,2,2,7,Regular
 C0065,Noor Farooq Traders,institution,Central Punjab,2026-06-28,2026-06-17,11,9,578657.50,3,3,1,7,Regular
-C0392,Hira Iqbal Traders,institution,Central Punjab,2026-06-28,2026-06-16,12,8,484590.00,3,3,1,7,Regular
-C0119,Usman Khan Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,6,476365.00,4,2,1,7,New / promising
-C0181,Maryam Tariq Traders,kirana_store,Central Punjab,2026-06-28,2026-06-23,5,6,448272.50,4,2,1,7,New / promising
-C0364,Zainab Iqbal Traders,restaurant,Sindh,2026-06-28,2026-06-22,6,7,446385.00,4,2,1,7,New / promising
-C0096,Rabia Khan Traders,hotel,South Punjab,2026-06-28,2026-06-22,6,6,443587.50,4,2,1,7,New / promising
+C0131,Hira Saleem Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-25,3,8,555200.00,4,2,1,7,New / promising
+C0072,Rabia Malik Traders,restaurant,South Punjab,2026-06-28,2026-06-23,5,8,547885.00,4,2,1,7,New / promising
+C0035,Usman Nazir Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,9,422137.50,3,3,1,7,Regular
 C0369,Iqra Sheikh Traders,hotel,Central Punjab,2026-06-28,2026-06-28,0,6,414295.00,5,1,1,7,New / promising
 C0153,Ahmed Nazir Traders,institution,Central Punjab,2026-06-28,2026-06-26,2,4,382990.00,5,1,1,7,New / promising
 C0224,Zainab Sheikh Traders,online_reseller,South Punjab,2026-06-28,2026-06-26,2,6,378422.50,5,1,1,7,New / promising
 C0374,Omar Farooq Traders,hotel,Sindh,2026-06-28,2026-06-28,0,5,353557.50,5,1,1,7,New / promising
-C0062,Ayesha Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-23,5,6,324175.00,4,2,1,7,New / promising
+C0361,Noor Chaudhry Traders,online_reseller,Central Punjab,2026-06-28,2026-06-27,1,6,332715.00,5,1,1,7,New / promising
 C0370,Ayesha Khan Traders,online_reseller,Sindh,2026-06-28,2026-06-26,2,6,319932.50,5,1,1,7,New / promising
 C0285,Usman Farooq Traders,institution,Central Punjab,2026-06-28,2026-06-28,0,2,110495.00,5,1,1,7,New / promising
-C0080,Yusuf Aslam Traders,hotel,South Punjab,2026-06-28,2026-05-27,32,6,1311682.50,1,1,4,6,Dormant
-C0114,Yusuf Khan Traders,institution,Sindh,2026-06-28,2026-04-21,68,6,1141572.50,1,1,4,6,Dormant
 C0151,Ayesha Anwar Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-15,13,4,1048505.00,2,1,3,6,Dormant
 C0342,Iqra Nazir Traders,hotel,Sindh,2026-06-28,2026-05-28,31,6,1030090.00,1,2,3,6,Dormant
-C0328,Rabia Khan Traders,hotel,South Punjab,2026-06-28,2026-05-07,52,8,1009790.00,1,2,3,6,Dormant
-C0149,Omar Malik Traders,institution,Central Punjab,2026-06-28,2026-05-07,52,8,898137.50,1,2,3,6,Dormant
 C0185,Maryam Raza Traders,restaurant,Central Punjab,2026-06-28,2026-05-20,39,8,800465.00,1,3,2,6,At risk
 C0040,Maryam Tariq Traders,hotel,South Punjab,2026-06-28,2026-06-10,18,7,797425.00,2,2,2,6,Dormant
-C0128,Ayesha Aslam Traders,institution,South Punjab,2026-06-28,2026-06-14,14,8,792962.50,2,2,2,6,Dormant
-C0235,Iqra Raza Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-16,12,6,785805.00,3,1,2,6,Regular
-C0336,Yusuf Khan Traders,institution,Sindh,2026-06-28,2026-06-17,11,6,779150.00,3,1,2,6,Regular
 C0143,Hira Farooq Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-12,16,7,772672.50,2,2,2,6,Dormant
 C0309,Iqra Farooq Traders,restaurant,Central Punjab,2026-06-28,2026-06-11,17,7,755620.00,2,2,2,6,Dormant
-C0050,Hamza Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-22,6,5,736525.00,3,1,2,6,Regular
+C0230,Bilal Malik Traders,kirana_store,Sindh,2026-06-28,2026-06-12,16,6,753120.00,2,2,2,6,Dormant
+C0005,Shahid Sheikh Traders,restaurant,Central Punjab,2026-06-28,2026-06-10,18,8,742947.50,2,2,2,6,Dormant
 C0203,Yusuf Malik Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-05-20,39,9,735665.00,1,3,2,6,At risk
+C0261,Hira Anwar Traders,hotel,Central Punjab,2026-06-28,2026-06-14,14,6,735072.50,2,2,2,6,Dormant
 C0162,Zainab Malik Traders,online_reseller,Sindh,2026-06-28,2026-06-09,19,7,697642.50,2,2,2,6,Dormant
 C0069,Hira Farooq Traders,hotel,Central Punjab,2026-06-28,2026-06-06,22,7,686060.00,2,2,2,6,Dormant
-C0307,Fatima Malik Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-05-21,38,8,682897.50,1,3,2,6,At risk
 C0384,Ahmed Aslam Traders,institution,South Punjab,2026-06-28,2026-06-05,23,9,673960.00,1,3,2,6,At risk
 C0264,Ahmed Farooq Traders,hotel,South Punjab,2026-06-28,2026-04-23,66,9,667042.50,1,3,2,6,At risk
 C0214,Zainab Khan Traders,restaurant,Sindh,2026-06-28,2026-06-13,15,7,649425.00,2,2,2,6,Dormant
-C0124,Hira Anwar Traders,online_reseller,South Punjab,2026-06-28,2026-05-17,42,8,646627.50,1,3,2,6,At risk
 C0324,Hamza Anwar Traders,institution,South Punjab,2026-06-28,2026-06-11,17,7,646090.00,2,2,2,6,Dormant
-C0140,Ali Malik Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-05-22,37,8,618757.50,1,3,2,6,At risk
 C0232,Ali Raza Traders,hotel,South Punjab,2026-06-28,2026-06-17,11,6,593110.00,3,1,2,6,Regular
-C0132,Hamza Sheikh Traders,online_reseller,South Punjab,2026-06-28,2026-06-19,9,6,558037.50,3,2,1,6,Regular
 C0067,Rabia Raza Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-20,8,7,553495.00,3,2,1,6,Regular
 C0415,Noor Aslam Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-24,4,3,548150.00,4,1,1,6,New / promising
 C0081,Hira Malik Traders,online_reseller,Central Punjab,2026-06-28,2026-06-18,10,7,542550.00,3,2,1,6,Regular
 C0268,Rabia Tariq Traders,kirana_store,South Punjab,2026-06-28,2026-06-25,3,3,540532.50,4,1,1,6,New / promising
 C0158,Shahid Nazir Traders,online_reseller,Sindh,2026-06-28,2026-06-23,5,6,519165.00,4,1,1,6,New / promising
-C0354,Fatima Iqbal Traders,institution,Sindh,2026-06-28,2026-06-18,10,6,512045.00,3,2,1,6,Regular
 C0100,Hira Tariq Traders,online_reseller,South Punjab,2026-06-28,2026-06-18,10,7,499632.50,3,2,1,6,Regular
 C0258,Maryam Raza Traders,hotel,Sindh,2026-06-28,2026-06-18,10,7,496447.50,3,2,1,6,Regular
 C0048,Yusuf Farooq Traders,restaurant,South Punjab,2026-06-28,2026-06-25,3,5,484850.00,4,1,1,6,New / promising
+C0392,Hira Iqbal Traders,institution,Central Punjab,2026-06-28,2026-06-16,12,8,484590.00,3,2,1,6,Regular
+C0181,Maryam Tariq Traders,kirana_store,Central Punjab,2026-06-28,2026-06-23,5,6,448272.50,4,1,1,6,New / promising
+C0364,Zainab Iqbal Traders,restaurant,Sindh,2026-06-28,2026-06-22,6,7,446385.00,3,2,1,6,Regular
 C0039,Yusuf Raza Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-25,3,5,407740.00,4,1,1,6,New / promising
-C0219,Ayesha Farooq Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-18,10,6,372192.50,3,2,1,6,Regular
 C0305,Iqra Aslam Traders,hotel,Central Punjab,2026-06-28,2026-06-25,3,4,368512.50,4,1,1,6,New / promising
 C0160,Ahmed Tariq Traders,restaurant,South Punjab,2026-06-28,2026-06-25,3,4,367170.00,4,1,1,6,New / promising
 C0409,Noor Aslam Traders,hotel,Central Punjab,2026-06-28,2026-06-25,3,4,365402.50,4,1,1,6,New / promising
+C0062,Ayesha Chaudhry Traders,hotel,Sindh,2026-06-28,2026-06-23,5,6,324175.00,4,1,1,6,New / promising
 C0204,Bilal Farooq Traders,institution,South Punjab,2026-06-28,2026-06-15,13,9,239242.50,2,3,1,6,At risk
 C0225,Noor Iqbal Traders,kirana_store,Central Punjab,2026-06-28,2026-06-20,8,7,234430.00,3,2,1,6,Regular
 C0186,Noor Aslam Traders,hotel,Sindh,2026-06-28,2026-06-23,5,5,219350.00,4,1,1,6,New / promising
@@ -356,34 +350,34 @@ C0395,Zainab Anwar Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-01-23,
 C0195,Ali Nazir Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-05-18,41,7,835517.50,1,2,2,5,Dormant
 C0331,Zainab Raza Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-05-22,37,7,833980.00,1,2,2,5,Dormant
 C0010,Ali Khan Traders,kirana_store,Sindh,2026-06-28,2026-05-17,42,6,793945.00,1,2,2,5,Dormant
-C0230,Bilal Malik Traders,kirana_store,Sindh,2026-06-28,2026-06-12,16,6,753120.00,2,1,2,5,Dormant
-C0261,Hira Anwar Traders,hotel,Central Punjab,2026-06-28,2026-06-14,14,6,735072.50,2,1,2,5,Dormant
 C0360,Zainab Malik Traders,hotel,South Punjab,2026-06-28,2026-04-14,75,6,714067.50,1,2,2,5,Dormant
 C0389,Maryam Malik Traders,kirana_store,Central Punjab,2026-06-28,2026-05-17,42,6,706550.00,1,2,2,5,Dormant
+C0290,Yusuf Iqbal Traders,online_reseller,Sindh,2026-06-28,2026-06-03,25,6,693070.00,1,2,2,5,Dormant
+C0307,Fatima Malik Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-05-21,38,8,682897.50,1,2,2,5,Dormant
 C0376,Fatima Saleem Traders,institution,South Punjab,2026-06-28,2026-06-01,27,7,674517.50,1,2,2,5,Dormant
 C0394,Maryam Farooq Traders,online_reseller,Sindh,2026-06-28,2026-04-05,84,7,666695.00,1,2,2,5,Dormant
 C0390,Zainab Farooq Traders,online_reseller,Sindh,2026-06-28,2026-06-12,16,5,646717.50,2,1,2,5,Dormant
+C0124,Hira Anwar Traders,online_reseller,South Punjab,2026-06-28,2026-05-17,42,8,646627.50,1,2,2,5,Dormant
 C0413,Maryam Tariq Traders,hotel,Central Punjab,2026-06-28,2026-06-14,14,5,631802.50,2,1,2,5,Dormant
+C0140,Ali Malik Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-05-22,37,8,618757.50,1,2,2,5,Dormant
 C0135,Ali Khan Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-11,17,6,607162.50,2,1,2,5,Dormant
 C0052,Maryam Raza Traders,institution,South Punjab,2026-06-28,2026-06-03,25,7,590775.00,1,2,2,5,Dormant
 C0086,Ayesha Saleem Traders,kirana_store,Sindh,2026-06-28,2026-06-04,24,7,590665.00,1,2,2,5,Dormant
 C0277,Rabia Sheikh Traders,kirana_store,Central Punjab,2026-06-28,2026-06-14,14,8,588010.00,2,2,1,5,Dormant
+C0132,Hamza Sheikh Traders,online_reseller,South Punjab,2026-06-28,2026-06-19,9,6,558037.50,3,1,1,5,Regular
 C0091,Fatima Malik Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-06,22,8,541700.00,2,2,1,5,Dormant
 C0332,Ayesha Tariq Traders,kirana_store,South Punjab,2026-06-28,2026-06-07,21,7,536265.00,2,2,1,5,Dormant
 C0199,Fatima Anwar Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-12,16,7,513582.50,2,2,1,5,Dormant
-C0357,Yusuf Iqbal Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-05,23,8,510877.50,1,3,1,5,At risk
-C0210,Noor Tariq Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-08,20,6,432565.00,2,2,1,5,Dormant
-C0254,Noor Farooq Traders,kirana_store,Sindh,2026-06-28,2026-06-13,15,6,411025.00,2,2,1,5,Dormant
-C0257,Hamza Saleem Traders,online_reseller,Central Punjab,2026-06-28,2026-05-10,49,8,409220.00,1,3,1,5,At risk
+C0354,Fatima Iqbal Traders,institution,Sindh,2026-06-28,2026-06-18,10,6,512045.00,3,1,1,5,Regular
+C0119,Usman Khan Traders,online_reseller,Khyber Pakhtunkhwa,2026-06-28,2026-06-22,6,6,476365.00,3,1,1,5,Regular
+C0096,Rabia Khan Traders,hotel,South Punjab,2026-06-28,2026-06-22,6,6,443587.50,3,1,1,5,Regular
+C0219,Ayesha Farooq Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-06-18,10,6,372192.50,3,1,1,5,Regular
 C0298,Rabia Malik Traders,online_reseller,Sindh,2026-06-28,2026-06-17,11,5,368000.00,3,1,1,5,Regular
 C0196,Rabia Saleem Traders,online_reseller,Central Punjab,2026-06-28,2026-06-16,12,5,357805.00,3,1,1,5,Regular
-C0411,Iqra Malik Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-15,13,4,267952.50,3,1,1,5,Regular
-C0227,Shahid Chaudhry Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-11,17,6,240647.50,2,2,1,5,Dormant
 C0329,Usman Nazir Traders,restaurant,South Punjab,2026-06-28,2026-06-21,7,2,70850.00,3,1,1,5,Regular
 C0393,Fatima Chaudhry Traders,kirana_store,Central Punjab,2026-06-28,2026-04-22,67,5,811060.00,1,1,2,4,Dormant
 C0263,Maryam Chaudhry Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-05-14,45,4,713797.50,1,1,2,4,Dormant
 C0017,Maryam Chaudhry Traders,online_reseller,Central Punjab,2026-06-28,2026-06-05,23,5,709405.00,1,1,2,4,Dormant
-C0290,Yusuf Iqbal Traders,online_reseller,Sindh,2026-06-28,2026-06-03,25,6,693070.00,1,1,2,4,Dormant
 C0098,Ahmed Iqbal Traders,institution,Sindh,2026-06-28,2026-04-13,76,4,671760.00,1,1,2,4,Dormant
 C0121,Noor Sheikh Traders,institution,Central Punjab,2026-06-28,2026-05-13,46,4,654212.50,1,1,2,4,Dormant
 C0082,Ali Iqbal Traders,kirana_store,Sindh,2026-06-28,2026-05-28,31,6,647410.00,1,1,2,4,Dormant
@@ -391,13 +385,18 @@ C0112,Noor Iqbal Traders,restaurant,Khyber Pakhtunkhwa,2026-06-28,2026-04-22,67,
 C0228,Omar Saleem Traders,institution,South Punjab,2026-06-28,2026-05-25,34,4,633085.00,1,1,2,4,Dormant
 C0097,Omar Anwar Traders,kirana_store,Central Punjab,2026-06-28,2026-05-18,41,5,596457.50,1,1,2,4,Dormant
 C0410,Bilal Malik Traders,institution,Sindh,2026-06-28,2026-06-06,22,5,512520.00,2,1,1,4,Dormant
+C0357,Yusuf Iqbal Traders,kirana_store,Khyber Pakhtunkhwa,2026-06-28,2026-06-05,23,8,510877.50,1,2,1,4,Dormant
 C0074,Fatima Iqbal Traders,institution,Sindh,2026-06-28,2026-06-11,17,5,480590.00,2,1,1,4,Dormant
 C0013,Usman Nazir Traders,hotel,Central Punjab,2026-06-28,2026-06-09,19,4,476090.00,2,1,1,4,Dormant
 C0246,Noor Anwar Traders,restaurant,Sindh,2026-06-28,2026-06-15,13,3,463817.50,2,1,1,4,Dormant
+C0210,Noor Tariq Traders,institution,Khyber Pakhtunkhwa,2026-06-28,2026-06-08,20,6,432565.00,2,1,1,4,Dormant
 C0272,Shahid Sheikh Traders,kirana_store,South Punjab,2026-06-28,2026-05-26,33,7,424430.00,1,2,1,4,Dormant
+C0254,Noor Farooq Traders,kirana_store,Sindh,2026-06-28,2026-06-13,15,6,411025.00,2,1,1,4,Dormant
+C0257,Hamza Saleem Traders,online_reseller,Central Punjab,2026-06-28,2026-05-10,49,8,409220.00,1,2,1,4,Dormant
 C0038,Rabia Sheikh Traders,online_reseller,Sindh,2026-06-28,2026-06-10,18,5,378512.50,2,1,1,4,Dormant
 C0018,Zainab Raza Traders,restaurant,Sindh,2026-06-28,2026-06-14,14,3,343080.00,2,1,1,4,Dormant
-C0314,Rabia Chaudhry Traders,restaurant,Sindh,2026-06-28,2026-05-12,47,6,328582.50,1,2,1,4,Dormant
+C0411,Iqra Malik Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-15,13,4,267952.50,2,1,1,4,Dormant
+C0227,Shahid Chaudhry Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-06-11,17,6,240647.50,2,1,1,4,Dormant
 C0016,Iqra Malik Traders,online_reseller,South Punjab,2026-06-28,2026-06-14,14,4,211900.00,2,1,1,4,Dormant
 C0156,Omar Khan Traders,institution,South Punjab,2026-06-28,2026-05-07,52,6,585300.00,1,1,1,3,Dormant
 C0231,Maryam Tariq Traders,hotel,Khyber Pakhtunkhwa,2026-06-28,2026-05-07,52,4,583242.50,1,1,1,3,Dormant
@@ -409,6 +408,7 @@ C0120,Ali Saleem Traders,hotel,South Punjab,2026-06-28,2026-06-03,25,5,428780.00
 C0358,Shahid Chaudhry Traders,institution,Sindh,2026-06-28,2026-05-10,49,3,404925.00,1,1,1,3,Dormant
 C0402,Ayesha Tariq Traders,kirana_store,Sindh,2026-06-28,2026-04-18,71,5,350665.00,1,1,1,3,Dormant
 C0057,Noor Iqbal Traders,restaurant,Central Punjab,2026-06-28,2026-05-10,49,3,334712.50,1,1,1,3,Dormant
+C0314,Rabia Chaudhry Traders,restaurant,Sindh,2026-06-28,2026-05-12,47,6,328582.50,1,1,1,3,Dormant
 C0340,Shahid Saleem Traders,online_reseller,South Punjab,2026-06-28,2026-05-18,41,4,271272.50,1,1,1,3,Dormant
 C0189,Shahid Tariq Traders,kirana_store,Sindh,2026-06-28,2026-02-23,125,2,247900.00,1,1,1,3,Dormant
 C0213,Iqra Malik Traders,hotel,Central Punjab,2026-06-28,2026-04-27,62,5,231190.00,1,1,1,3,Dormant

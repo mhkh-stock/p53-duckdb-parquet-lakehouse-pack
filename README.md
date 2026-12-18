@@ -30,6 +30,17 @@ gold marts) + `outputs/lakehouse_report_SAMPLE.pdf` + 4 charts +
 > writer at a time. Stated plainly because a client deserves to know
 > exactly what they are buying.
 
+I built this pack the way I would deliver it to a paying client:
+every headline number below is recomputed a second way in plain
+Python from the raw files, and the verification suite
+(`src/checks.py`, 149 checks) also throws messy variant inputs at
+the pipeline — blank keys, fractional quantities, text discounts,
+timezone-crossing timestamps, duplicate dimension rows, a BOM
+header, an empty month — because that is what real exports look
+like. Where I found a bug in my own pipeline during that review, I
+fixed it and added a regression check; the method notes in
+`docs/method.md` say exactly what the rules are.
+
 ## Business question it answers
 
 > "Our orders land as monthly CSVs and an API export. A cloud
@@ -50,8 +61,8 @@ bronze → silver → gold and recomputed a second way in plain Python.
 
 ## Findings (computed from the SAMPLE data)
 
-- **The raw drops were 3.4% defective, and every defect is accounted
-  for.** Quarantined with one reason each: 35 bad dates, 30 null
+- **3.4% of raw lines were quarantined or duplicate-removed
+  (307 of 9,009), and every defect is accounted for.** Quarantined with one reason each: 35 bad dates, 30 null
   customer ids, 25 orphan customers, 25 orphan products, 20 null
   product ids, 15 negative quantities, 12 discounts of 150%, 10 zero
   prices = 172 rows in `outputs/quarantine_SAMPLE.csv`. Another 80
@@ -80,25 +91,35 @@ bronze → silver → gold and recomputed a second way in plain Python.
   PKR 133,604 → 108,980 as the online channel share rises
   13.4% → 23.0% of revenue (the June API drop is online orders).
   Small Appliances is ~55% of revenue every month. Khyber Pakhtunkhwa
-  is the top region. RFM-lite finds 81 Champion customers worth
-  PKR 118.5M (27% of revenue) and 77 At-risk customers worth
-  PKR 93.3M — the call list a manager actually wants.
+  is the top region. RFM-lite finds 85 Champion customers worth
+  PKR 124.2M (28% of revenue) and 79 At-risk customers worth
+  PKR 98.5M — the call list a manager actually wants. (Quintile
+  ties are broken deterministically; without that, segment counts
+  changed between identical rebuilds — I caught that in review and
+  the checks now rebuild the RFM mart twice and compare it.)
 - **Partition pruning, proven not claimed:** a one-month query over
   silver scans **1 of 6 files** (`EXPLAIN ANALYZE`:
   `Scanning Files: 1/6`, file filter on `order_month`); the unfiltered
   query reads 6 of 6. Checks assert both numbers every run.
 - **Benchmark, measured on this machine** (same aggregation — revenue
   by month × category over the identical 8,702 cleaned rows, median
-  of 15 runs): DuckDB on partitioned Parquet **7.5 ms**, pandas on a
-  flat CSV **30.9 ms**, SQLite table **10.4 ms** after a one-time
-  72.3 ms load. One-month query: DuckDB **2.9 ms** vs pandas reading
-  the whole CSV **24.0 ms**. Storage: 589,897 raw bytes →
-  131,737 bytes bronze Parquet (**4.48× smaller**); silver
-  159,655 bytes vs 1,033,652 as flat CSV (**6.47× smaller**). All
-  three engines return the identical total. At this small scale the
-  timings are indicative; storage and pruning are the effects that
-  grow with data. Rerunning reproduces the method, not the exact
-  milliseconds.
+  of 15 runs): DuckDB on partitioned Parquet **14.7 ms**,
+  pandas on a flat CSV **83.21 ms**, SQLite table
+  **10.48 ms** after a one-time 103.3 ms load.
+  One-month query: DuckDB **3.65 ms** vs pandas
+  reading the whole CSV **61.23 ms**. Storage, order
+  lines only on both sides: 554,999 raw bytes →
+  125,460 bytes bronze Parquet
+  (**4.42× smaller**); silver
+  154,358 bytes vs
+  1,085,864 as flat CSV
+  (**7.03× smaller**). All three engines
+  return the identical total. At this small scale the timings are
+  indicative and move with machine load (on this run a pre-loaded
+  SQLite table edged out DuckDB on the full aggregation, while the
+  one-month pruned query was ~17× faster than pandas reading the
+  whole CSV); storage and pruning are the effects that grow with
+  data. Rerunning reproduces the method, not the exact milliseconds.
 
 ## Architecture
 
@@ -133,7 +154,8 @@ shipped; the Parquet lake is the data.
   manifest with hashes).
 - `src/` — generate_data, pipeline, benchmark, build_charts,
   build_workbook, build_report, checks, run_all.
-- `docs/method.md`, `docs/data_dictionary.md`, `data/README.md`.
+- `DOCUMENTATION.md`, `docs/method.md`,
+  `docs/data_dictionary.md`, `data/README.md`.
 
 ## How to rerun
 
@@ -144,13 +166,21 @@ python3 src/run_all.py --skip-generate  # client mode: pipeline on the
                                         # raw files already in data/raw
 ```
 
-`src/checks.py` (113 checks) recomputes every headline number a
+`src/checks.py` (149 checks in my workspace; 148 in a clean
+clone, where one canonical-LICENSE comparison is skipped)
+recomputes every headline number a
 second way in plain Python from the raw files, scores defect
 detection against the planted ledger, reconciles bronze → silver →
 gold, verifies partition schemas and pruning, mart/RFM/cohort
-aggregates, benchmark totals and ratios, workbook formulas, and
-variant inputs: full rebuild idempotency, whole-file duplicate
-re-drop, an empty month, and unknown-column schema drift.
+aggregates (including RFM determinism across rebuilds), benchmark
+totals, ratios and byte counts, workbook formulas, and variant
+inputs: full rebuild idempotency, whole-file duplicate re-drop, an
+empty month, unknown-column schema drift, crafted messy rows
+(blank keys, fractional/text numerics, timezone dates, a
+PKR 10-billion line), BOM headers, duplicate/conflicting dimension
+rows, renamed/missing/corrupt inputs, an empty final month, an
+apostrophe in the lake path, 30k extra lines, and a corrupt silver
+Parquet file healing on rerun.
 
 ## Honest limits
 

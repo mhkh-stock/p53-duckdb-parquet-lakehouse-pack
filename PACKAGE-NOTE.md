@@ -28,7 +28,7 @@ method works: 9,009 → 8,702 clean lines, 172 quarantined with
 reasons, 110 exact + 25 conflicting duplicates removed,
 PKR 439,537,535 revenue reconciled bronze → silver → gold and
 recomputed independently, one-month query scanning 1 of 6 files,
-raw files compressed 4.48× into bronze Parquet. Two more honest
+raw order files compressed 4.42× into bronze Parquet. Two more honest
 limits, stated in the repo: **DuckDB + plain Parquet is not
 Delta/Iceberg** — no ACID transaction log, no built-in time travel,
 one writer at a time; the snapshot is a manifest + folder copies,
@@ -63,8 +63,14 @@ they do not own.
 25 conflicting duplicates removed, 80 type-drift rows repaired, 105
 late-arriving lines partitioned into their true order month,
 8,702 silver lines / PKR 439,537,535 reconciled three ways,
-pruning 1-of-6 files proven, benchmark DuckDB-Parquet 7.5 ms vs
-pandas-CSV 30.9 ms vs SQLite 10.4 ms on identical rows, storage
-4.48× / 6.47× smaller than CSV, live Excel dashboard, and a
-113-check verification suite including empty-month, schema-drift and
-duplicate-re-drop variants.
+pruning 1-of-6 files proven, benchmark DuckDB-Parquet
+14.7 ms vs pandas-CSV 83.21 ms vs
+SQLite 10.48 ms on identical rows (median of 15, this
+machine, small SAMPLE — indicative, load-dependent), storage
+4.42× / 7.03× smaller
+than CSV (order lines only, both sides), live Excel dashboard with
+the full RFM call list, and a 149-check verification suite
+including empty-month, schema-drift, duplicate-re-drop, messy-row,
+duplicate-dimension and corrupt-input variants. I review my own
+packs against messy variant inputs before delivery; the bugs that
+review found here are fixed and regression-checked, not hidden.

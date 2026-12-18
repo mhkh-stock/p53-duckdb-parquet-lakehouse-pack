@@ -36,8 +36,8 @@ def build_charts():
     ax.legend()
     _save(fig, "monthly_revenue.png")
 
-    pivot = cat.pivot(index="order_month", columns="category",
-                      values="revenue_pkr") / 1e6
+    pivot = (cat.pivot(index="order_month", columns="category",
+                       values="revenue_pkr").fillna(0) / 1e6)
     fig, ax = plt.subplots(figsize=(7, 3.6))
     pivot.plot(kind="bar", stacked=True, ax=ax,
                color=["#0f766e", "#d97706", "#2563eb", "#9333ea", "#64748b"])
@@ -64,9 +64,9 @@ def build_charts():
     axes[0].set_ylabel("Median ms (15 runs)")
     axes[0].set_title("Same aggregation, 3 engines")
     sizes = [bench["raw_order_files_bytes"] / 1024,
-             bench["bronze_parquet_bytes"] / 1024,
+             bench["bronze_orders_parquet_bytes"] / 1024,
              bench["silver_flat_csv_bytes"] / 1024,
-             bench["silver_parquet_bytes"] / 1024]
+             bench["silver_orders_parquet_bytes"] / 1024]
     axes[1].bar(["Raw\nfiles", "Bronze\nParquet", "Silver\nflat CSV",
                  "Silver\nParquet"], sizes,
                 color=[GREY, TEAL, AMBER, TEAL])
